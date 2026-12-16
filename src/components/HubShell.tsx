@@ -748,11 +748,13 @@ export function HubShell({
       </div>
 
       {/* Bespoke Obsidian-Gold Top Command Bar */}
-      <header className="sticky top-0 z-30 h-14 px-4 lg:px-8 bg-[#090A0F]/92 backdrop-blur-md border-b border-[#D9A441]/25 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 h-14 px-3 sm:px-4 lg:px-8 bg-[#090A0F]/92 backdrop-blur-md border-b border-[#D9A441]/25 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-2.5 min-w-0">
-          <RankCrest rank={save.rank} size="sm" />
+          <span className="hidden min-[390px]:block shrink-0">
+            <RankCrest rank={save.rank} size="sm" />
+          </span>
           <div className="min-w-0">
-            <span className="font-display font-bold text-base sm:text-lg tracking-wider text-[#F7F3EA] whitespace-nowrap shrink-0 block leading-none">
+            <span className="font-display font-bold text-sm sm:text-lg tracking-normal sm:tracking-wider text-[#F7F3EA] truncate block leading-tight">
               Sector Zero
             </span>
             <span className="hidden sm:block text-[11px] font-tactical font-semibold uppercase tracking-[0.14em] text-[#A8A298] truncate mt-0.5">
@@ -761,8 +763,8 @@ export function HubShell({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-          <div className="cut-panel-subtle px-2.5 py-1 text-xs sm:text-sm font-mono tabular-nums text-[#F3CA6E] font-semibold whitespace-nowrap">
+        <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
+          <div className="cut-panel-subtle px-1.5 sm:px-2.5 py-1 text-xs sm:text-sm font-mono tabular-nums text-[#F3CA6E] font-semibold whitespace-nowrap">
             {save.credits.toLocaleString()} <span className="text-[10px] text-[#D9A441]">CR</span>
           </div>
           <div
@@ -771,7 +773,7 @@ export function HubShell({
                 ? `Hero ${stats.powerRating} + Squad ${stats.squadPowerRating}`
                 : `Hero Power ${stats.powerRating}`
             }
-            className="cut-panel-subtle px-2.5 py-1 text-xs sm:text-sm font-mono tabular-nums text-sky-300 font-semibold whitespace-nowrap"
+            className="cut-panel-subtle px-1.5 sm:px-2.5 py-1 text-xs sm:text-sm font-mono tabular-nums text-sky-300 font-semibold whitespace-nowrap"
           >
             <span className="text-[10px] text-sky-400/80 mr-1">PWR</span>
             {stats.totalPowerRating}
@@ -781,7 +783,7 @@ export function HubShell({
               type="button"
               onClick={handleToggleSound}
               aria-label={save.soundEnabled ? 'Mute all audio' : 'Unmute audio'}
-              className="cut-btn-dark min-w-[42px] min-h-[42px] flex items-center justify-center text-[#EFECE6]/85 hover:text-[#F3CA6E] cursor-pointer"
+              className="cut-btn-dark min-w-[40px] sm:min-w-[42px] min-h-[42px] flex items-center justify-center text-[#EFECE6]/85 hover:text-[#F3CA6E] cursor-pointer"
             >
               {save.soundEnabled ? (
                 <Volume2 className="w-4 h-4" />
@@ -796,7 +798,7 @@ export function HubShell({
                 setShowSettings(true);
               }}
               aria-label="Open Settings"
-              className="cut-btn-dark min-w-[42px] min-h-[42px] flex items-center justify-center text-[#EFECE6]/85 hover:text-[#F3CA6E] cursor-pointer"
+              className="cut-btn-dark min-w-[40px] sm:min-w-[42px] min-h-[42px] flex items-center justify-center text-[#EFECE6]/85 hover:text-[#F3CA6E] cursor-pointer"
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -1546,7 +1548,7 @@ export function HubShell({
                                 <div>
                                   <div className="text-[11px] text-slate-400">Crit</div>
                                   <div className="text-sm sm:text-base font-mono font-bold tabular-nums text-amber-300">
-                                    {Math.round(stats.critChance * 100)}%
+                                    {stats.critChance}%
                                   </div>
                                 </div>
                               </div>

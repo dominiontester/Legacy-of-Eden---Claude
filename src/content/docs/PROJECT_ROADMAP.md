@@ -60,8 +60,27 @@
 
 ---
 
-## 3. Permanent User UX Locks (Never Break)
-- Temporary game title (`Subject Zero`) will be renamed later — keep architecture title-agnostic.
+## 3. Road to Release (milestones, in order)
+
+Each milestone has an exit gate. Do not start the next one until the gate is met.
+Retention targets are our own bar, not a guarantee.
+
+- [ ] **M2 · Stabilize Chapter 1:** play 1-1 to 1-10 end to end, fix bugs, tune difficulty and economy, basic drop-off tracking. *Gate: 5 people play on a phone and most replay without being asked.*
+  - [x] Crit stat showed 900% instead of 9%
+  - [x] Top bar title clipped on narrow phones
+- [ ] **M3 · Polish + TR/EN:** move copy into `/src/content/i18n/`, readable small text, bundled fonts. *Gate: a new player finishes 1-1 without help.*
+- [ ] **M4 · Squad Phone:** messages and mail with 2-3 written replies (best reply = full Bond, others = less, Bond never drops), photo/dossier unlocks, date comic scenes. No free-text AI chat for now. *Gate: testers read messages instead of skipping.*
+- [ ] **M5 · Return loop:** daily and weekly reasons to come back, hard mode, replay value. No energy system at launch.
+- [ ] **M6 · Android package:** Capacitor, native save storage, back button, performance on a mid-range phone, `VITE_STORE_RELEASE=true`.
+- [ ] **M7 · Closed test:** at least 12 testers for 14 continuous days (Google Play rule for new personal accounts). *Target: D1 30%, D7 8%.*
+- [ ] **M8 · Revenue:** optional rewarded ads, ~$1 starter pack, remove-ads, cosmetics; pay-to-skip later. No pay-to-win.
+- [ ] **M9 · Release:** Google Play first, then iOS. Age target 16+ (no nudity or sexual poses; all romance characters clearly adult).
+- [ ] **M10 · Chapter 2**, then decide on Steam.
+
+---
+
+## 4. Permanent User UX Locks (Never Break)
+- Working title is **Legacy of Eden** and may still change — keep architecture title-agnostic.
 - **Service Tag** = Adam's military tag containing Evelyn's microscopic Eden Shard (DNA-matched to the protagonist; invisible power to outsiders).
 - **`AWAKE`** remains the signature Boss purification finisher word.
 - **NO** yellow chest/cache radar arrow.
