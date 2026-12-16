@@ -1,0 +1,344 @@
+{
+  "id": "chapter_1",
+  "number": 1,
+  "name": "Sanctum Breach",
+  "domainLayer": "Earth · Shattered Plaza",
+  "description": "Eden marble ruins are fracturing the city plaza. Clear Stages 1-1 to 1-10 with HELION.",
+  "starMilestones": [
+    { "starsRequired": 3, "label": "HELION Stipend", "creditReward": 140 },
+    { "starsRequired": 15, "label": "Supply Cache", "creditReward": 380 },
+    { "starsRequired": 30, "label": "Chapter 1 Mastery", "creditReward": 950 }
+  ],
+  "stages": [
+    {
+      "id": "1-1",
+      "chapter": 1,
+      "stageNumber": 1,
+      "code": "1-1",
+      "name": "First Seal",
+      "subtitle": "Close the plaza Rift and repel the opening Ash Thrall surge.",
+      "playable": true,
+      "briefingStoryId": "briefing_1_1",
+      "durationSec": 92,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 35,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level4", "label": "Reach combat Level 5+", "type": "reach_level", "targetValue": 5 }
+      ],
+      "rewards": {
+        "credits": 95,
+        "rankXp": 50,
+        "firstClearBonusXp": 45,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.6,
+        "dropPoolItemIds": ["vanguard_blade", "strider_vest", "bastion_plate"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 22, "spawnIntervalMs": 900, "enemyType": "crawler", "hpMultiplier": 0.72, "speedMultiplier": 0.96, "countPerSpawn": 3 },
+        { "startSec": 22, "endSec": 48, "spawnIntervalMs": 760, "enemyType": "stalker", "hpMultiplier": 0.84, "speedMultiplier": 1.05, "countPerSpawn": 4 },
+        { "startSec": 48, "endSec": 72, "spawnIntervalMs": 680, "enemyType": "void_wisp", "hpMultiplier": 0.95, "speedMultiplier": 1.08, "countPerSpawn": 5 },
+        { "startSec": 72, "endSec": 96, "spawnIntervalMs": 1050, "enemyType": "brute", "hpMultiplier": 1.15, "speedMultiplier": 0.96, "countPerSpawn": 3 }
+      ]
+    },
+    {
+      "id": "1-2",
+      "chapter": 1,
+      "stageNumber": 2,
+      "code": "1-2",
+      "name": "Fractured Concourse",
+      "subtitle": "Hold the cracked plaza pavement against advancing cathedral husks.",
+      "playable": true,
+      "durationSec": 120,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 48,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level6", "label": "Reach combat Level 6+", "type": "reach_level", "targetValue": 6 }
+      ],
+      "rewards": {
+        "credits": 130,
+        "rankXp": 65,
+        "firstClearBonusXp": 50,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.6,
+        "dropPoolItemIds": ["vanguard_blade", "strider_vest", "strider_boots"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 28, "spawnIntervalMs": 860, "enemyType": "crawler", "hpMultiplier": 0.85, "speedMultiplier": 1.0, "countPerSpawn": 3 },
+        { "startSec": 28, "endSec": 60, "spawnIntervalMs": 720, "enemyType": "stalker", "hpMultiplier": 1.0, "speedMultiplier": 1.08, "countPerSpawn": 4 },
+        { "startSec": 60, "endSec": 92, "spawnIntervalMs": 640, "enemyType": "void_wisp", "hpMultiplier": 1.15, "speedMultiplier": 1.12, "countPerSpawn": 5 },
+        { "startSec": 92, "endSec": 126, "spawnIntervalMs": 860, "enemyType": "brute", "hpMultiplier": 1.35, "speedMultiplier": 1.0, "countPerSpawn": 3 }
+      ]
+    },
+    {
+      "id": "1-3",
+      "chapter": 1,
+      "stageNumber": 3,
+      "code": "1-3",
+      "name": "Ivory Promenade",
+      "subtitle": "Outmaneuver Fractured Zealot flankers breaking through the colonnade.",
+      "playable": true,
+      "durationSec": 122,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 64,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level6", "label": "Reach combat Level 6+", "type": "reach_level", "targetValue": 6 }
+      ],
+      "rewards": {
+        "credits": 165,
+        "rankXp": 75,
+        "firstClearBonusXp": 55,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.62,
+        "dropPoolItemIds": ["vanguard_band", "strider_boots", "bastion_plate"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 30, "spawnIntervalMs": 820, "enemyType": "stalker", "hpMultiplier": 0.96, "speedMultiplier": 1.05, "countPerSpawn": 3 },
+        { "startSec": 30, "endSec": 62, "spawnIntervalMs": 680, "enemyType": "void_wisp", "hpMultiplier": 1.12, "speedMultiplier": 1.12, "countPerSpawn": 4 },
+        { "startSec": 62, "endSec": 94, "spawnIntervalMs": 620, "enemyType": "stalker", "hpMultiplier": 1.28, "speedMultiplier": 1.16, "countPerSpawn": 5 },
+        { "startSec": 94, "endSec": 128, "spawnIntervalMs": 820, "enemyType": "brute", "hpMultiplier": 1.5, "speedMultiplier": 1.02, "countPerSpawn": 3 }
+      ]
+    },
+    {
+      "id": "1-4",
+      "chapter": 1,
+      "stageNumber": 4,
+      "code": "1-4",
+      "name": "Choir of Ash",
+      "subtitle": "Weave past Blight Cantor orbs as Eden marble erupts through the plaza.",
+      "playable": true,
+      "durationSec": 125,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 82,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level7", "label": "Reach combat Level 7+", "type": "reach_level", "targetValue": 7 }
+      ],
+      "rewards": {
+        "credits": 200,
+        "rankXp": 85,
+        "firstClearBonusXp": 60,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.62,
+        "dropPoolItemIds": ["vanguard_band", "bastion_plate", "strider_boots"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 30, "spawnIntervalMs": 800, "enemyType": "crawler", "hpMultiplier": 1.1, "speedMultiplier": 1.08, "countPerSpawn": 4 },
+        { "startSec": 30, "endSec": 64, "spawnIntervalMs": 660, "enemyType": "void_wisp", "hpMultiplier": 1.24, "speedMultiplier": 1.14, "countPerSpawn": 5 },
+        { "startSec": 64, "endSec": 96, "spawnIntervalMs": 720, "enemyType": "brute", "hpMultiplier": 1.4, "speedMultiplier": 1.02, "countPerSpawn": 3 },
+        { "startSec": 96, "endSec": 130, "spawnIntervalMs": 600, "enemyType": "stalker", "hpMultiplier": 1.58, "speedMultiplier": 1.18, "countPerSpawn": 5 }
+      ]
+    },
+    {
+      "id": "1-5",
+      "chapter": 1,
+      "stageNumber": 5,
+      "code": "1-5",
+      "name": "Broken Nave",
+      "subtitle": "Survive the Sanctum surge and shatter the Sanctum Warden.",
+      "playable": true,
+      "isMidBoss": true,
+      "bossName": "Sanctum Warden",
+      "briefingStoryId": "briefing_1_5",
+      "durationSec": 130,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 102,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Defeat the Sanctum Warden", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level7", "label": "Reach combat Level 7+", "type": "reach_level", "targetValue": 7 }
+      ],
+      "rewards": {
+        "credits": 340,
+        "rankXp": 115,
+        "firstClearBonusXp": 85,
+        "autoAttackBonus": 5,
+        "autoHpBonus": 30,
+        "dropChancePct": 1.0,
+        "firstClearItemId": "helion_combat_knife",
+        "dropPoolItemIds": ["helion_combat_knife", "vanguard_band", "bastion_plate"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 32, "spawnIntervalMs": 780, "enemyType": "stalker", "hpMultiplier": 1.2, "speedMultiplier": 1.08, "countPerSpawn": 4 },
+        { "startSec": 32, "endSec": 68, "spawnIntervalMs": 640, "enemyType": "void_wisp", "hpMultiplier": 1.38, "speedMultiplier": 1.15, "countPerSpawn": 5 },
+        { "startSec": 68, "endSec": 102, "spawnIntervalMs": 740, "enemyType": "brute", "hpMultiplier": 1.6, "speedMultiplier": 1.04, "countPerSpawn": 3 },
+        { "startSec": 102, "endSec": 140, "spawnIntervalMs": 680, "enemyType": "crawler", "hpMultiplier": 1.65, "speedMultiplier": 1.14, "countPerSpawn": 5 }
+      ]
+    },
+    {
+      "id": "1-6",
+      "chapter": 1,
+      "stageNumber": 6,
+      "code": "1-6",
+      "name": "Obsidian Cloister",
+      "subtitle": "Push past the quarantined plaza arches under relentless Sanctum waves.",
+      "playable": true,
+      "durationSec": 125,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 124,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level7", "label": "Reach combat Level 7+", "type": "reach_level", "targetValue": 7 }
+      ],
+      "rewards": {
+        "credits": 270,
+        "rankXp": 95,
+        "firstClearBonusXp": 65,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.62,
+        "dropPoolItemIds": ["vanguard_band", "strider_boots", "bastion_plate"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 30, "spawnIntervalMs": 760, "enemyType": "stalker", "hpMultiplier": 1.32, "speedMultiplier": 1.1, "countPerSpawn": 4 },
+        { "startSec": 30, "endSec": 66, "spawnIntervalMs": 620, "enemyType": "void_wisp", "hpMultiplier": 1.48, "speedMultiplier": 1.16, "countPerSpawn": 5 },
+        { "startSec": 66, "endSec": 98, "spawnIntervalMs": 700, "enemyType": "brute", "hpMultiplier": 1.72, "speedMultiplier": 1.05, "countPerSpawn": 3 },
+        { "startSec": 98, "endSec": 132, "spawnIntervalMs": 580, "enemyType": "stalker", "hpMultiplier": 1.85, "speedMultiplier": 1.2, "countPerSpawn": 5 }
+      ]
+    },
+    {
+      "id": "1-7",
+      "chapter": 1,
+      "stageNumber": 7,
+      "code": "1-7",
+      "name": "Glass Cathedral",
+      "subtitle": "Shatter the crystalline Rift anchor inside the stained-glass atrium.",
+      "playable": true,
+      "durationSec": 128,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 148,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level7", "label": "Reach combat Level 7+", "type": "reach_level", "targetValue": 7 }
+      ],
+      "rewards": {
+        "credits": 310,
+        "rankXp": 105,
+        "firstClearBonusXp": 70,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.64,
+        "dropPoolItemIds": ["vanguard_band", "bastion_plate", "strider_boots"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 32, "spawnIntervalMs": 740, "enemyType": "void_wisp", "hpMultiplier": 1.48, "speedMultiplier": 1.12, "countPerSpawn": 4 },
+        { "startSec": 32, "endSec": 68, "spawnIntervalMs": 600, "enemyType": "stalker", "hpMultiplier": 1.65, "speedMultiplier": 1.18, "countPerSpawn": 5 },
+        { "startSec": 68, "endSec": 100, "spawnIntervalMs": 680, "enemyType": "brute", "hpMultiplier": 1.9, "speedMultiplier": 1.06, "countPerSpawn": 3 },
+        { "startSec": 100, "endSec": 134, "spawnIntervalMs": 560, "enemyType": "void_wisp", "hpMultiplier": 2.02, "speedMultiplier": 1.2, "countPerSpawn": 6 }
+      ]
+    },
+    {
+      "id": "1-8",
+      "chapter": 1,
+      "stageNumber": 8,
+      "code": "1-8",
+      "name": "Resonance Spire",
+      "subtitle": "Endure accelerated Sanctum tides beneath the fractured bell tower.",
+      "playable": true,
+      "durationSec": 130,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 172,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level8", "label": "Reach combat Level 8+", "type": "reach_level", "targetValue": 8 }
+      ],
+      "rewards": {
+        "credits": 360,
+        "rankXp": 115,
+        "firstClearBonusXp": 75,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.65,
+        "dropPoolItemIds": ["vanguard_band", "bastion_plate", "strider_boots", "helion_combat_knife"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 32, "spawnIntervalMs": 720, "enemyType": "stalker", "hpMultiplier": 1.64, "speedMultiplier": 1.14, "countPerSpawn": 4 },
+        { "startSec": 32, "endSec": 68, "spawnIntervalMs": 580, "enemyType": "void_wisp", "hpMultiplier": 1.82, "speedMultiplier": 1.18, "countPerSpawn": 5 },
+        { "startSec": 68, "endSec": 102, "spawnIntervalMs": 660, "enemyType": "brute", "hpMultiplier": 2.12, "speedMultiplier": 1.07, "countPerSpawn": 4 },
+        { "startSec": 102, "endSec": 136, "spawnIntervalMs": 540, "enemyType": "stalker", "hpMultiplier": 2.25, "speedMultiplier": 1.22, "countPerSpawn": 6 }
+      ]
+    },
+    {
+      "id": "1-9",
+      "chapter": 1,
+      "stageNumber": 9,
+      "code": "1-9",
+      "name": "Ivory Threshold",
+      "subtitle": "Break the inner Honor Guard perimeter before the sealed breach.",
+      "playable": true,
+      "durationSec": 135,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 198,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Close the Rift (100%)", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level8", "label": "Reach combat Level 8+", "type": "reach_level", "targetValue": 8 }
+      ],
+      "rewards": {
+        "credits": 420,
+        "rankXp": 130,
+        "firstClearBonusXp": 80,
+        "autoAttackBonus": 0,
+        "autoHpBonus": 0,
+        "dropChancePct": 0.66,
+        "dropPoolItemIds": ["vanguard_band", "bastion_plate", "strider_boots", "helion_combat_knife"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 34, "spawnIntervalMs": 700, "enemyType": "stalker", "hpMultiplier": 1.82, "speedMultiplier": 1.16, "countPerSpawn": 5 },
+        { "startSec": 34, "endSec": 72, "spawnIntervalMs": 560, "enemyType": "void_wisp", "hpMultiplier": 2.0, "speedMultiplier": 1.2, "countPerSpawn": 5 },
+        { "startSec": 72, "endSec": 106, "spawnIntervalMs": 640, "enemyType": "brute", "hpMultiplier": 2.32, "speedMultiplier": 1.08, "countPerSpawn": 4 },
+        { "startSec": 106, "endSec": 140, "spawnIntervalMs": 520, "enemyType": "stalker", "hpMultiplier": 2.48, "speedMultiplier": 1.24, "countPerSpawn": 6 }
+      ]
+    },
+    {
+      "id": "1-10",
+      "chapter": 1,
+      "stageNumber": 10,
+      "code": "1-10",
+      "name": "The Sanctum Gate",
+      "subtitle": "Elena Voss, Fallen Knight of Eden's Ivory Order, guards the breach.",
+      "playable": true,
+      "isChapterBoss": true,
+      "bossName": "Elena Voss · Fallen Knight",
+      "briefingStoryId": "briefing_1_10",
+      "postVictoryStoryId": "awake_1_10",
+      "durationSec": 140,
+      "arenaImageId": "arena_rift_ruins",
+      "recommendedPower": 225,
+      "starObjectives": [
+        { "id": "obj_clear", "label": "Subdue & AWAKE Elena Voss", "type": "clear" },
+        { "id": "obj_nodeath", "label": "Survive with zero deaths", "type": "no_death" },
+        { "id": "obj_level8", "label": "Reach combat Level 8+", "type": "reach_level", "targetValue": 8 }
+      ],
+      "rewards": {
+        "credits": 850,
+        "rankXp": 175,
+        "firstClearBonusXp": 125,
+        "autoAttackBonus": 8,
+        "autoHpBonus": 55,
+        "dropChancePct": 1.0,
+        "firstClearItemId": "neural_conduit_ring",
+        "dropPoolItemIds": ["neural_conduit_ring", "helion_combat_knife"]
+      },
+      "waves": [
+        { "startSec": 0, "endSec": 36, "spawnIntervalMs": 700, "enemyType": "stalker", "hpMultiplier": 1.85, "speedMultiplier": 1.15, "countPerSpawn": 5 },
+        { "startSec": 36, "endSec": 76, "spawnIntervalMs": 580, "enemyType": "void_wisp", "hpMultiplier": 2.05, "speedMultiplier": 1.2, "countPerSpawn": 5 },
+        { "startSec": 76, "endSec": 112, "spawnIntervalMs": 680, "enemyType": "brute", "hpMultiplier": 2.25, "speedMultiplier": 1.06, "countPerSpawn": 3 },
+        { "startSec": 112, "endSec": 150, "spawnIntervalMs": 760, "enemyType": "crawler", "hpMultiplier": 2.15, "speedMultiplier": 1.16, "countPerSpawn": 4 }
+      ]
+    }
+  ]
+}

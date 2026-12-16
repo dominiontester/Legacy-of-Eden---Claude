@@ -1,0 +1,81 @@
+{
+  "id": "prologue",
+  "title": "Prologue · The Service Tag",
+  "panels": [
+    {
+      "id": "panel_1_sovereign",
+      "imageId": "comic_prologue_duel",
+      "chapterTag": "Future Vision · The Ashen Steps",
+      "sfx": {
+        "text": "CRACK!!",
+        "tone": "crimson",
+        "position": "mid-right",
+        "rotateDeg": -10
+      },
+      "boxes": [
+        {
+          "id": "p1_b1",
+          "text": "A SOVEREIGN ABOVE AN ASHEN THRONE.",
+          "anchor": "top",
+          "style": "caption"
+        },
+        {
+          "id": "p1_b2",
+          "speaker": "Walker",
+          "text": "I CAME THIS FAR... AND MY BLADE STILL CAN'T REACH HER!",
+          "anchor": "bottom",
+          "style": "burst"
+        }
+      ]
+    },
+    {
+      "id": "panel_2_servicetag",
+      "imageId": "comic_service_tag",
+      "chapterTag": "One Week Earlier · Father's Safe",
+      "sfx": {
+        "text": "RESONANCE—!",
+        "tone": "ice",
+        "position": "top-right",
+        "rotateDeg": -6
+      },
+      "boxes": [
+        {
+          "id": "p2_b1",
+          "speaker": "Walker",
+          "text": "NO NOTE. NO GOODBYE. JUST CLASSIFIED HELION FILES... AND HIS OLD TAG.",
+          "anchor": "top-left",
+          "style": "thought"
+        },
+        {
+          "id": "p2_b2",
+          "speaker": "SERVICE TAG · AURA",
+          "text": "DNA SIGNATURE VERIFIED. MICRO-SHARD UNSEALED — AURA ONLINE.",
+          "anchor": "bottom",
+          "style": "aura"
+        }
+      ]
+    },
+    {
+      "id": "panel_3_enlistment",
+      "imageId": "hero_portrait",
+      "chapterTag": "HELION PMC · Enlistment Gate",
+      "requiresNameInput": true,
+      "boxes": [
+        {
+          "id": "p3_b1",
+          "text": "IF HELION TOOK MY FATHER...",
+          "anchor": "top",
+          "style": "caption"
+        },
+        {
+          "id": "p3_b2",
+          "speaker": "Walker",
+          "speakerImageId": "hero_hub_portrait",
+          "text": "THEN I'LL CARVE MY WAY THROUGH THEIR RANKS AND FIND HIM MYSELF.",
+          "anchor": "bottom-right",
+          "style": "speech"
+        }
+      ]
+    }
+  ]
+}

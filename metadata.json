@@ -1,0 +1,6 @@
+{
+  "name": "Subject Zero: Eden Rift",
+  "description": "A portrait dark-fantasy action RPG where Subject Zero rises from Rank F to Sovereign, closing dimensional Rifts from Eden.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

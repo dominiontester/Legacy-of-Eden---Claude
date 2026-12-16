@@ -1,0 +1,56 @@
+{
+  "id": "briefing_1_1",
+  "title": "1-1 · First Breach",
+  "panels": [
+    {
+      "id": "b1_panel_1",
+      "imageId": "comic_isabella_briefing_1",
+      "chapterTag": "HELION · Strike Unit 03",
+      "boxes": [
+        {
+          "id": "b1_p1_top",
+          "speaker": "Isabella Brooks",
+          "speakerImageId": "char_isabella_brooks",
+          "text": "Walker, right? Fresh blood and you don't even flinch. I like that.",
+          "anchor": "top-left",
+          "style": "speech"
+        },
+        {
+          "id": "b1_p1_bot",
+          "speaker": "<PlayerName> Walker",
+          "speakerImageId": "hero_hub_portrait",
+          "text": "SHE'S SMILING... BUT HER GRIP ON THAT KATANA IS PURE KILLER.",
+          "anchor": "bottom-right",
+          "style": "thought"
+        }
+      ]
+    },
+    {
+      "id": "b1_panel_2",
+      "imageId": "comic_isabella_briefing_2",
+      "chapterTag": "Stage 1-1 · Live Breach",
+      "sfx": {
+        "text": "SHING—!",
+        "tone": "fire",
+        "position": "mid-right",
+        "rotateDeg": -9
+      },
+      "boxes": [
+        {
+          "id": "b1_p2_top",
+          "text": "SANCTUM PLAZA — RIFT SIRENS LIVE.",
+          "anchor": "top",
+          "style": "caption"
+        },
+        {
+          "id": "b1_p2_bot",
+          "speaker": "Isabella Brooks",
+          "speakerImageId": "char_isabella_brooks",
+          "text": "Catch! Stay on my flank, rookie—if you die on day one, I'm the one stuck with the paperwork.",
+          "anchor": "bottom-left",
+          "style": "speech"
+        }
+      ]
+    }
+  ]
+}

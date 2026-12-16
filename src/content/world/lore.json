@@ -1,0 +1,276 @@
+{
+  "ranks": [
+    { "rank": "F", "title": "Iron Initiate", "xpRequired": 0, "promotionBonusAtk": 0, "promotionBonusHp": 0 },
+    { "rank": "E", "title": "Steel Striker", "xpRequired": 150, "promotionBonusAtk": 4, "promotionBonusHp": 18 },
+    { "rank": "D", "title": "Rift Vanguard", "xpRequired": 400, "promotionBonusAtk": 6, "promotionBonusHp": 28 },
+    { "rank": "C", "title": "Crimson Cleaver", "xpRequired": 800, "promotionBonusAtk": 8, "promotionBonusHp": 40 },
+    { "rank": "B", "title": "Abyssal Warden", "xpRequired": 1500, "promotionBonusAtk": 11, "promotionBonusHp": 55 },
+    { "rank": "A", "title": "Eclipse Executioner", "xpRequired": 2600, "promotionBonusAtk": 15, "promotionBonusHp": 75 },
+    { "rank": "S", "title": "Astral Paladin", "xpRequired": 4400, "promotionBonusAtk": 22, "promotionBonusHp": 110 },
+    { "rank": "SS", "title": "Cataclysmic Lord", "xpRequired": 7000, "promotionBonusAtk": 30, "promotionBonusHp": 150 },
+    { "rank": "SSS", "title": "Apex Sovereign", "xpRequired": 10500, "promotionBonusAtk": 42, "promotionBonusHp": 220 }
+  ],
+  "evolutions": [
+    { "stage": "Initiate", "minRank": "F", "summary": "New HELION fighter hiding a secret AURA Service Tag." },
+    { "stage": "Awakened", "minRank": "D", "summary": "AURA grows stronger. Able to clear corruption with AWAKE." },
+    { "stage": "Vanguard Lord", "minRank": "B", "summary": "Leads purified warriors and beasts across both worlds." },
+    { "stage": "Apex Sovereign", "minRank": "S", "summary": "Full mastery of AURA between Earth and Eden." }
+  ],
+  "worldMaps": [
+    {
+      "number": 1,
+      "name": "Ch 1 · Sanctum Breach",
+      "environment": "Earth · Shattered Plaza",
+      "unlocked": true,
+      "mergeCap": "Rare",
+      "threatNote": "Stages 1-1 to 1-10 · Common & Uncommon drops, Rare Boss",
+      "unlockHint": "Active Zone"
+    },
+    {
+      "number": 2,
+      "name": "Ch 2 · Genesis Ruins",
+      "environment": "Earth · Sealed Lab",
+      "unlocked": false,
+      "mergeCap": "Rare",
+      "threatNote": "Stages 2-1 to 2-10 · Search the old blast site",
+      "unlockHint": "Coming Soon (Clear Chapter 1)"
+    },
+    {
+      "number": 3,
+      "name": "Ch 3 · The Threshold",
+      "environment": "Rift Border · Broken Bridge",
+      "unlocked": false,
+      "mergeCap": "Rare",
+      "threatNote": "Stages 3-1 to 3-10 · Cross into the Rift",
+      "unlockHint": "Coming Soon"
+    },
+    {
+      "number": 4,
+      "name": "Ch 4 · Scarlet Harvest",
+      "environment": "Outer Eden · Dead Woods",
+      "unlocked": false,
+      "mergeCap": "Epic",
+      "threatNote": "Stages 4-1 to 4-10 · Unlocks Epic Gear Merge",
+      "unlockHint": "Unlocks Epic Merge"
+    },
+    {
+      "number": 5,
+      "name": "Ch 5 · Cinder Keep",
+      "environment": "Eden · Ruined Castle",
+      "unlocked": false,
+      "mergeCap": "Epic",
+      "threatNote": "Stages 5-1 to 5-10 · Fallen noble fortress",
+      "unlockHint": "Coming Soon"
+    },
+    {
+      "number": 6,
+      "name": "Ch 6 · Sunken Sanctuary",
+      "environment": "Eden · Flooded Ruins",
+      "unlocked": false,
+      "mergeCap": "Epic",
+      "threatNote": "Stages 6-1 to 6-10 · Remnants of old Eden",
+      "unlockHint": "Coming Soon"
+    },
+    {
+      "number": 7,
+      "name": "Ch 7 · Ashen Heartlands",
+      "environment": "Eden · War Zone",
+      "unlocked": false,
+      "mergeCap": "Epic",
+      "threatNote": "Stages 7-1 to 7-10 · Two-front battle",
+      "unlockHint": "Coming Soon"
+    },
+    {
+      "number": 8,
+      "name": "Ch 8 · Grave of the First Sun",
+      "environment": "Eden · Dead World-Tree",
+      "unlocked": false,
+      "mergeCap": "Legendary",
+      "threatNote": "Stages 8-1 to 8-10 · Unlocks Legendary Gear Merge",
+      "unlockHint": "Unlocks Legendary Merge"
+    },
+    {
+      "number": 9,
+      "name": "Ch 9 · Obsidian Gates",
+      "environment": "Eden · Dark Citadel",
+      "unlocked": false,
+      "mergeCap": "Legendary",
+      "threatNote": "Stages 9-1 to 9-10 · Legendary Relic Drops",
+      "unlockHint": "Coming Soon"
+    },
+    {
+      "number": 10,
+      "name": "Ch 10 · Throne of Eden",
+      "environment": "Eden · Final Core",
+      "unlocked": false,
+      "mergeCap": "Legendary",
+      "threatNote": "Stages 10-1 to 10-10 · Season 1 Finale",
+      "unlockHint": "Coming Soon"
+    }
+  ],
+  "characters": [
+    {
+      "id": "evelyn_walker",
+      "name": "Evelyn Walker",
+      "role": "Mother · Genesis Lead Researcher",
+      "imageId": "char_evelyn_walker",
+      "unlockedByDefault": true,
+      "summary": "Vanished in the Genesis Lab blast twelve years ago—no body was ever recovered.",
+      "details": "Lead dimensional theorist at Genesis Corp. Officially declared dead after Lab Zero detonated twelve years ago, yet the microscopic Eden Shard hidden inside Adam's Service Tag proves her work reached far beyond Earth."
+    },
+    {
+      "id": "adam_walker",
+      "name": "Adam Walker",
+      "role": "Father · Former Security Chief",
+      "imageId": "char_adam_walker",
+      "unlockedByDefault": true,
+      "summary": "Disappeared chasing the truth behind Evelyn's death—leaving only his locked safe and Service Tag.",
+      "details": "Former Head of Security at Genesis Corp. After Evelyn vanished, Adam grew consumed by classified HELION breach logs until he disappeared without a word, leaving behind his DNA-keyed Service Tag."
+    },
+    {
+      "id": "isabella_brooks",
+      "name": "Isabella Brooks",
+      "role": "HELION · Strike Unit 03 Commander",
+      "imageId": "char_isabella_brooks",
+      "casualImageId": "char_isabella_casual",
+      "unlockedByDefault": false,
+      "unlockStoryId": "briefing_1_1",
+      "summary": "Sharp-tongued katana captain who laughs off-duty and carves through breaches on-duty.",
+      "details": "Age 26. Warm over drinks, ruthless under Rift sirens. She handed you your first field blade on day one and shreds enemy flanks with wide crimson stun arcs."
+    },
+    {
+      "id": "elena_voss",
+      "name": "Elena Voss",
+      "role": "Eden Knight · Ivory Order",
+      "imageId": "char_elena_voss",
+      "casualImageId": "char_elena_casual",
+      "unlockedByDefault": false,
+      "unlockStoryId": "awake_1_10",
+      "summary": "Twin-blade knight of Eden freed from crimson Blight by your Service Tag.",
+      "details": "Age 25. Proud captain of Eden's fallen Ivory Order. Your golden AWAKE pulse shattered the Blight controlling her mind—and now she walks beside you to expose what HELION is really harvesting."
+    }
+  ],
+  "codexEntries": [
+    {
+      "id": "helion",
+      "name": "HELION PMC",
+      "role": "Rift Defense Directorate",
+      "imageId": "codex_helion_hq",
+      "unlockedByDefault": true,
+      "summary": "Private military titan funded by world governments when tanks failed to stop high-tier Rift breaches.",
+      "details": "Conventional firepower can shred low-tier swarms, but armored Eden anomalies shrug off artillery. HELION PMC holds the monopoly on AURA operatives trained to close breaches.",
+      "updates": [
+        {
+          "id": "helion_ch1_truth",
+          "label": "Ch 1-10",
+          "text": "Elena exposed HELION's real agenda: the Inner Directorate isn't sealing Rifts—they are siphoning Eden's living core.",
+          "unlockStageId": "1-10",
+          "unlockStoryId": "awake_1_10"
+        }
+      ]
+    },
+    {
+      "id": "genesis",
+      "name": "Genesis Corp",
+      "role": "Sealed Blast Site · 12 Years Ago",
+      "imageId": "codex_genesis_clean",
+      "unlockedByDefault": true,
+      "summary": "The black-site research giant where Evelyn Walker's lab blew sky-high twelve years ago.",
+      "details": "Before the first Rifts ever tore open above major cities, Genesis Corp was already probing dimensional fractures. Lab Zero was sealed under military quarantine the night Evelyn disappeared.",
+      "updates": [
+        {
+          "id": "genesis_ch1_lead",
+          "label": "Ch 1-10",
+          "text": "Elena says the bridge between Earth and Eden—and the trail to Adam Walker—starts beneath the ruined Genesis vault.",
+          "unlockStageId": "1-10",
+          "unlockStoryId": "awake_1_10"
+        }
+      ]
+    },
+    {
+      "id": "adams_service_tag",
+      "name": "Adam's Service Tag",
+      "role": "DNA-Keyed Eden Relic",
+      "imageId": "comic_service_tag",
+      "unlockedByDefault": true,
+      "summary": "Adam's battered military tag concealing a microscopic Eden Shard keyed strictly to Walker blood.",
+      "details": "Pulled from Adam's hidden study safe. To scanners it reads as standard HELION steel, yet the microscopic Shard sealed inside unlocks omni-elemental AURA resonance.",
+      "updates": [
+        {
+          "id": "tag_ch1_awake",
+          "label": "Ch 1-10",
+          "text": "At the Sanctum Gate, the Service Tag flared with pure golden light—purging Elena's Blight on a single word: AWAKE.",
+          "unlockStageId": "1-10",
+          "unlockStoryId": "awake_1_10"
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "name": "AURA & Rift Cores",
+      "role": "Resonance Combat System",
+      "imageId": "svg_aura_core",
+      "unlockedByDefault": true,
+      "summary": "Elemental blade resonance capable of cracking Eden armor and absorbing condensed Rift Cores.",
+      "details": "Channels physical and elemental energy through an operative's weapon. Sealing breaches feeds Core energy back into your clearance level."
+    },
+    {
+      "id": "dimensions_classified",
+      "name": "Eden",
+      "role": "The Fallen Paradise · Ch 1-10",
+      "imageId": "svg_eden_classified",
+      "unlockedByDefault": false,
+      "unlockStageId": "1-10",
+      "unlockHint": "Clear Stage 1-10 to unlock.",
+      "summary": "A dying medieval fantasy realm on the far side of the Rifts.",
+      "details": "Once a luminous world of marble sanctuaries, knights, elves, and ancient magic. Now choked by crimson Blight as HELION drains its heart."
+    }
+  ],
+  "hostiles": [
+    {
+      "id": "crawler",
+      "name": "Ash Thrall",
+      "threatTier": "Swarm",
+      "imageId": "bestiary_crawler",
+      "weakness": "Fire",
+      "summary": "Porcelain-masked cathedral husks that rush in relentless packs with marble shards.",
+      "behavior": "Swarms from every angle in tattered slate vestments. Fragile alone, lethal when they close off escape lanes."
+    },
+    {
+      "id": "stalker",
+      "name": "Fractured Zealot",
+      "threatTier": "Flanker",
+      "imageId": "bestiary_stalker",
+      "weakness": "Water",
+      "summary": "Disciplined Ivory Order acolytes twisted by crimson Blight, armed with relic spears.",
+      "behavior": "Sprints aggressively across the plaza to cut off your flank with lunging spear thrusts. Use pillars or Dash to break their line."
+    },
+    {
+      "id": "void_wisp",
+      "name": "Blight Cantor",
+      "threatTier": "Ranged Caster",
+      "imageId": "bestiary_wisp",
+      "weakness": "Wind",
+      "summary": "Floating choir-priests bearing fractured golden halos and censers that cast Blight orbs.",
+      "behavior": "Glides smoothly through crowds and fires dark crimson Blight orbs at mid-range. Sidestep the shots or scatter them with Wind arts."
+    },
+    {
+      "id": "brute",
+      "name": "Sanctum Warden",
+      "threatTier": "Heavy Elite / Boss",
+      "imageId": "bestiary_brute",
+      "weakness": "Earth",
+      "summary": "Towering cracked-marble cathedral sentinel wielding a colossal golden censer-maul.",
+      "behavior": "Heavily armored juggernaut. Raises its censer-maul to telegraph red-zone ground slams—Dash clear before impact."
+    },
+    {
+      "id": "elena_boss",
+      "name": "Elena Voss (Corrupted)",
+      "threatTier": "Chapter 1 Boss",
+      "imageId": "bestiary_elena",
+      "weakness": "AURA",
+      "summary": "Commander of Eden's Ivory Order, corrupted by dark Blight at the Sanctum Gate.",
+      "behavior": "Alternates high-speed twin-blade line dashes and wide shockwaves. Break her corruption with AWAKE when defeated in Stage 1-10."
+    }
+  ]
+}

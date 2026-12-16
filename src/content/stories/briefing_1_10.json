@@ -1,0 +1,33 @@
+{
+  "id": "briefing_1_10",
+  "title": "1-10 · The Fallen Knight",
+  "panels": [
+    {
+      "id": "b110_panel_1",
+      "imageId": "comic_1_10_confrontation",
+      "chapterTag": "Stage 1-10 · Sanctum Gate",
+      "sfx": {
+        "text": "CLANG!!",
+        "tone": "crimson",
+        "position": "mid-right",
+        "rotateDeg": -11
+      },
+      "boxes": [
+        {
+          "id": "b110_1",
+          "text": "THE IVORY KNIGHT OF THE SHATTERED GATE.",
+          "anchor": "top",
+          "style": "caption"
+        },
+        {
+          "id": "b110_2",
+          "speaker": "Elena Voss",
+          "speakerImageId": "char_elena_voss",
+          "text": "Another HELION hound crawling through my gate? Draw steel—I'll carve you in half!",
+          "anchor": "bottom-left",
+          "style": "speech"
+        }
+      ]
+    }
+  ]
+}

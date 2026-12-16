@@ -1,0 +1,57 @@
+{
+  "id": "awake_1_10",
+  "title": "1-10 · AWAKE",
+  "panels": [
+    {
+      "id": "aw110_panel_1",
+      "imageId": "comic_1_10_awake",
+      "chapterTag": "Stage 1-10 · Purge Resonance",
+      "sfx": {
+        "text": "AWAKE—!!",
+        "tone": "fire",
+        "position": "top-right",
+        "rotateDeg": -7
+      },
+      "boxes": [
+        {
+          "id": "aw110_1",
+          "speaker": "<PlayerName> Walker",
+          "speakerImageId": "hero_hub_portrait",
+          "text": "THAT LIGHT ISN'T DARKNESS—IT'S PULLING THE BLIGHT RIGHT OUT OF HER!",
+          "anchor": "top-left",
+          "style": "burst"
+        },
+        {
+          "id": "aw110_2",
+          "speaker": "SERVICE TAG · AURA",
+          "text": "BLIGHT PURGED. ELENA VOSS — IVORY ORDER KNIGHT — BOUND TO VANGUARD SQUAD.",
+          "anchor": "bottom",
+          "style": "aura"
+        }
+      ]
+    },
+    {
+      "id": "aw110_panel_2",
+      "imageId": "char_elena_voss",
+      "chapterTag": "Chapter 1 Clear · The Truth of Eden",
+      "boxes": [
+        {
+          "id": "aw110_3",
+          "speaker": "Elena Voss",
+          "speakerImageId": "char_elena_voss",
+          "text": "My head... the screaming stopped. Who are you? No HELION soldier carries golden light like that.",
+          "anchor": "top-right",
+          "style": "speech"
+        },
+        {
+          "id": "aw110_4",
+          "speaker": "Elena Voss",
+          "speakerImageId": "char_elena_voss",
+          "text": "Listen closely. Your commanders aren't saving Earth—they're bleeding my world dry. Meet me at the Genesis ruins.",
+          "anchor": "bottom-left",
+          "style": "speech"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "briefing_1_5",
+  "title": "1-5 · Broken Nave",
+  "panels": [
+    {
+      "id": "b15_panel_1",
+      "imageId": "comic_1_5_elite",
+      "chapterTag": "Stage 1-5 · Broken Nave",
+      "sfx": {
+        "text": "THOOM!!",
+        "tone": "crimson",
+        "position": "mid-left",
+        "rotateDeg": 7
+      },
+      "boxes": [
+        {
+          "id": "b15_1",
+          "speaker": "SERVICE TAG · AURA",
+          "text": "APEX ANOMALY DETECTED: SANCTUM WARDEN. ARMORED MARBLE AEGIS ACTIVE.",
+          "anchor": "top",
+          "style": "aura"
+        },
+        {
+          "id": "b15_2",
+          "speaker": "Isabella Brooks",
+          "speakerImageId": "char_isabella_brooks",
+          "text": "Don't trade blows with that censer-maul, <PlayerName>! Dodge the red zones and crack its guard!",
+          "anchor": "bottom-right",
+          "style": "speech"
+        }
+      ]
+    }
+  ]
+}

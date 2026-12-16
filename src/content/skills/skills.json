@@ -1,0 +1,173 @@
+[
+  {
+    "id": "dual_daggers",
+    "name": "Combat Dagger",
+    "category": "weapon",
+    "element": "Physical",
+    "maxLevel": 5,
+    "shortTag": "Loadout · Physical",
+    "description": "Equipped steel dagger technique combining a close-range cleave with piercing AURA blades.",
+    "levelDescriptions": [
+      "Throws 1 steel combat blade and cleaves nearby targets.",
+      "+1 Blade per volley and higher strike power.",
+      "Blades pierce through 1 additional enemy.",
+      "Attack rhythm quickens and adds +1 Blade.",
+      "Blades ricochet once to a nearby enemy on impact."
+    ]
+  },
+  {
+    "id": "ember_zone",
+    "name": "Cinder Scorch",
+    "category": "skill",
+    "element": "Fire",
+    "maxLevel": 3,
+    "shortTag": "Fire Art",
+    "description": "Ignites scorching ground zones beneath enemy packs, burning foes over time.",
+    "levelDescriptions": [
+      "Erupts a burning cinder patch under nearby enemies every 3.0s.",
+      "Ignites 2 cinder zones with wider burn radius and hotter ticks.",
+      "Max Fire mastery: blazing dual infernos. Fuses with Earth or Wind at Max Lv."
+    ]
+  },
+  {
+    "id": "seismic_slam",
+    "name": "Tectonic Rift",
+    "category": "skill",
+    "element": "Earth",
+    "maxLevel": 3,
+    "shortTag": "Earth Art",
+    "description": "Shatters the stone beneath hostiles in jagged seismic shockwaves that crush armor.",
+    "levelDescriptions": [
+      "Cracks the ground beneath a nearby pack, stunning and crushing foes.",
+      "Wider tectonic quake radius and +35% fracture damage.",
+      "Max Earth mastery: twin tremors. Fuses with Fire or Water at Max Lv."
+    ]
+  },
+  {
+    "id": "tidal_wave",
+    "name": "Abyssal Surge",
+    "category": "skill",
+    "element": "Water",
+    "maxLevel": 3,
+    "shortTag": "Water Art",
+    "description": "Sweeps forward with high-pressure sapphire waves that drench and slow swarms.",
+    "levelDescriptions": [
+      "Launches a wide tidal wave that pierces foes and slows them by 35%.",
+      "Fires twin opposing water surges with stronger chill duration.",
+      "Max Water mastery: crushing triple wave. Fuses with Wind or Earth at Max Lv."
+    ]
+  },
+  {
+    "id": "gale_blades",
+    "name": "Tempest Gale",
+    "category": "skill",
+    "element": "Wind",
+    "maxLevel": 3,
+    "shortTag": "Wind Art",
+    "description": "Sends razor-sharp boomerang wind sickles slicing out and returning through crowds.",
+    "levelDescriptions": [
+      "Launches 2 returning wind sickles that shred lines twice.",
+      "Adds +1 wind sickle with faster return velocity.",
+      "Max Wind mastery: 4 slicing gale sickles. Fuses with Water or Fire at Max Lv."
+    ]
+  },
+  {
+    "id": "orbiting_blades",
+    "name": "Severing Orbit",
+    "category": "skill",
+    "element": "Physical",
+    "maxLevel": 4,
+    "shortTag": "Blade Art · Physical",
+    "description": "Astral steel blades revolve continuously around you, severing swarming hostiles.",
+    "levelDescriptions": [
+      "Summons 2 high-speed rotating blades around you.",
+      "Adds +1 rotating blade and expands orbit radius.",
+      "Increases rotation velocity and edge sharpness.",
+      "Summons 4 blades with severe stagger."
+    ]
+  },
+  {
+    "id": "rift_nova",
+    "name": "Sovereign Pulse",
+    "category": "skill",
+    "element": "Physical",
+    "maxLevel": 4,
+    "shortTag": "Dominion · Physical",
+    "description": "Unleashes an authoritative AURA shockwave that blasts away surrounding hostiles.",
+    "levelDescriptions": [
+      "Releases an expanding AURA shockwave every 3.0 seconds.",
+      "Increases pulse radius by 25% and burst damage.",
+      "Reduces pulse cooldown to 2.3 seconds.",
+      "Heavy shockwave surge with devastating knockback."
+    ]
+  },
+  {
+    "id": "neural_arc",
+    "name": "Aether Lightning",
+    "category": "skill",
+    "element": "Wind",
+    "maxLevel": 4,
+    "shortTag": "Storm Art · Wind",
+    "description": "Discharges concentrated storm arcs that chain across multiple foes with stagger.",
+    "levelDescriptions": [
+      "Strikes a target and arcs to 2 additional foes.",
+      "Chains to +1 extra target with +25% surge damage.",
+      "Reduces cast cooldown by 20%.",
+      "Chains across 5 targets with heavy paralyzing shock."
+    ]
+  },
+  {
+    "id": "blade_fan",
+    "name": "Crescent Barrage",
+    "category": "skill",
+    "element": "Physical",
+    "maxLevel": 4,
+    "shortTag": "Blade Art · Physical",
+    "description": "Unleashes a sweeping crescent fan of piercing throwing blades.",
+    "levelDescriptions": [
+      "Launches a 3-blade piercing spread every 2.2 seconds.",
+      "Expands spread to 4 blades with extra velocity.",
+      "Blades pierce through 2 targets with higher strike damage.",
+      "6-blade piercing fan with rapid recovery."
+    ]
+  },
+  {
+    "id": "vital_core",
+    "name": "Iron Vessel",
+    "category": "passive",
+    "maxLevel": 3,
+    "shortTag": "Passive",
+    "description": "Tempers physical durability and activates steady biological recovery.",
+    "levelDescriptions": [
+      "+22 Max HP and immediately restore 22 HP.",
+      "+30 Max HP and immediately restore 28 HP.",
+      "+40 Max HP and +1.5 HP/sec continuous regeneration."
+    ]
+  },
+  {
+    "id": "kinetic_haste",
+    "name": "Shadow Step",
+    "category": "passive",
+    "maxLevel": 3,
+    "shortTag": "Passive",
+    "description": "Sharpens evasive footwork and accelerates attack tempo.",
+    "levelDescriptions": [
+      "+8% Move Speed and +6% Attack Speed.",
+      "+15% Move Speed and +12% Attack Speed.",
+      "+22% Move Speed and +18% Attack Speed."
+    ]
+  },
+  {
+    "id": "lethal_edge",
+    "name": "Executioner's Edge",
+    "category": "passive",
+    "maxLevel": 3,
+    "shortTag": "Passive",
+    "description": "Calibrates fatal precision strikes, maximizing critical devastation.",
+    "levelDescriptions": [
+      "+6% Crit Chance and +8% Attack Damage.",
+      "+12% Crit Chance and +16% Attack Damage.",
+      "+18% Crit Chance and +24% Attack Damage."
+    ]
+  }
+]
