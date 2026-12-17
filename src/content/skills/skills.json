@@ -24,7 +24,7 @@
     "shortTag": "Fire Art",
     "description": "Ignites scorching ground zones beneath enemy packs, burning foes over time.",
     "levelDescriptions": [
-      "Erupts a burning cinder patch under nearby enemies every 3.0s.",
+      "Sets the ground ablaze; enemies keep burning after they leave.",
       "Ignites 2 cinder zones with wider burn radius and hotter ticks.",
       "Max Fire mastery: blazing dual infernos. Fuses with Earth or Wind at Max Lv."
     ]
@@ -38,7 +38,7 @@
     "shortTag": "Earth Art",
     "description": "Shatters the stone beneath hostiles in jagged seismic shockwaves that crush armor.",
     "levelDescriptions": [
-      "Cracks the ground beneath a nearby pack, stunning and crushing foes.",
+      "Stone spikes erupt under a nearby pack, stunning and crushing foes.",
       "Wider tectonic quake radius and +35% fracture damage.",
       "Max Earth mastery: twin tremors. Fuses with Fire or Water at Max Lv."
     ]
@@ -50,9 +50,9 @@
     "element": "Water",
     "maxLevel": 3,
     "shortTag": "Water Art",
-    "description": "Sweeps forward with high-pressure sapphire waves that drench and slow swarms.",
+    "description": "Sends a cresting wave forward that shoves enemies back and slows them.",
     "levelDescriptions": [
-      "Launches a wide tidal wave that pierces foes and slows them by 35%.",
+      "Launches a cresting wave that pushes foes back and slows them.",
       "Fires twin opposing water surges with stronger chill duration.",
       "Max Water mastery: crushing triple wave. Fuses with Wind or Earth at Max Lv."
     ]
@@ -64,11 +64,11 @@
     "element": "Wind",
     "maxLevel": 3,
     "shortTag": "Wind Art",
-    "description": "Sends razor-sharp boomerang wind sickles slicing out and returning through crowds.",
+    "description": "Releases whirlwinds that drag enemies into their core and shred them.",
     "levelDescriptions": [
-      "Launches 2 returning wind sickles that shred lines twice.",
-      "Adds +1 wind sickle with faster return velocity.",
-      "Max Wind mastery: 4 slicing gale sickles. Fuses with Water or Fire at Max Lv."
+      "Releases a whirlwind that pulls nearby foes into its core.",
+      "Adds a second, wider whirlwind.",
+      "Max Wind mastery: 3 roaring whirlwinds. Fuses with Water or Fire at Max Lv."
     ]
   },
   {
@@ -88,11 +88,11 @@
   },
   {
     "id": "rift_nova",
-    "name": "Sovereign Pulse",
+    "name": "Resonance Pulse",
     "category": "skill",
     "element": "Physical",
     "maxLevel": 4,
-    "shortTag": "Dominion · Physical",
+    "shortTag": "Resonance · Physical",
     "description": "Unleashes an authoritative AURA shockwave that blasts away surrounding hostiles.",
     "levelDescriptions": [
       "Releases an expanding AURA shockwave every 3.0 seconds.",
@@ -110,7 +110,7 @@
     "shortTag": "Storm Art · Wind",
     "description": "Discharges concentrated storm arcs that chain across multiple foes with stagger.",
     "levelDescriptions": [
-      "Strikes a target and arcs to 2 additional foes.",
+      "Calls a bolt from the sky that jumps to 2 more foes.",
       "Chains to +1 extra target with +25% surge damage.",
       "Reduces cast cooldown by 20%.",
       "Chains across 5 targets with heavy paralyzing shock."

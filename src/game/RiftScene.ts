@@ -170,6 +170,7 @@ interface ActiveGaleBoomerang {
   damage: number;
   hitOutIds: Set<Phaser.Physics.Arcade.Sprite>;
   hitBackIds: Set<Phaser.Physics.Arcade.Sprite>;
+  tickMs?: number;
 }
 
 interface ActiveBlightOrb {
@@ -253,6 +254,10 @@ export class RiftScene extends Phaser.Scene {
   private dashTutorialTriggered = false;
   private dashTutorialVanguardSpawned = false;
   private dashTutorialAwaitingTap = false;
+  private lastTapAtMs = -1000;
+  private lastTapX = 0;
+  private lastTapY = 0;
+  private pressStartMs = 0;
   private dashCooldownLeftMs = 0;
   private dashTimeLeftMs = 0;
   private dashDirX = 1;
@@ -711,6 +716,13 @@ export class RiftScene extends Phaser.Scene {
 
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (this.runEnded) return;
+      // Double-tap = dash toward the tapped spot, so the whole game works with one thumb
+      const sinceTap = this.time.now - this.lastTapAtMs;
+      if (sinceTap < 300 && Math.hypot(pointer.x - this.lastTapX, pointer.y - this.lastTapY) < 70) {
+        this.lastTapAtMs = -1000;
+        this.triggerDash(pointer.worldX - this.player.x, pointer.worldY - this.player.y);
+      }
+      this.pressStartMs = this.time.now;
       this.joyActive = true;
       this.joyPointerId = pointer.id;
       this.joyOriginX = pointer.x;
@@ -737,6 +749,13 @@ export class RiftScene extends Phaser.Scene {
 
     const releaseJoy = (pointer: Phaser.Input.Pointer) => {
       if (pointer.id !== this.joyPointerId) return;
+      // Only short, still touches count as a tap; drags are movement
+      const moved = Math.hypot(pointer.x - this.joyOriginX, pointer.y - this.joyOriginY);
+      if (this.time.now - this.pressStartMs < 220 && moved < 14) {
+        this.lastTapAtMs = this.time.now;
+        this.lastTapX = pointer.x;
+        this.lastTapY = pointer.y;
+      }
       this.joyActive = false;
       this.joyPointerId = null;
       this.joyDx = 0;
@@ -775,7 +794,7 @@ export class RiftScene extends Phaser.Scene {
     this.joyGraphics?.clear();
   }
 
-  public triggerDash(): void {
+  public triggerDash(aimX?: number, aimY?: number): void {
     if (this.runEnded) return;
     const fromTutorial = this.dashTutorialAwaitingTap;
     if (!this.dashUnlocked && !fromTutorial) return;
@@ -795,6 +814,10 @@ export class RiftScene extends Phaser.Scene {
     this.dashGhostTimerMs = 0;
     this.playerInvulnMs = Math.max(this.playerInvulnMs, DASH_DURATION_MS + (fromTutorial ? 220 : 90));
 
+    if (aimX !== undefined && aimY !== undefined && Math.hypot(aimX, aimY) > 12) {
+      this.facingX = aimX;
+      this.facingY = aimY;
+    }
     const len = Math.hypot(this.facingX, this.facingY) || 1;
     this.dashDirX = this.facingX / len;
     this.dashDirY = this.facingY / len;
@@ -3786,6 +3809,15 @@ export class RiftScene extends Phaser.Scene {
         enemy.setData('orbitCd', orbitCd - dt);
       }
 
+      if (this.elapsedMs < ((enemy.getData('burnUntilMs') as number) || 0)) {
+        const burnTick = ((enemy.getData('burnTickMs') as number) ?? 500) - dt;
+        enemy.setData('burnTickMs', burnTick <= 0 ? 500 : burnTick);
+        if (burnTick <= 0) {
+          this.damageEnemy(enemy, (enemy.getData('burnDmg') as number) || 1, 'Fire', false, 'ember_zone');
+          if (!enemy.active) continue;
+        }
+      }
+
       const stunUntil = (enemy.getData('stunUntilMs') as number) || 0;
       if (this.elapsedMs < stunUntil) {
         const body = enemy.body as Phaser.Physics.Arcade.Body;
@@ -4479,29 +4511,8 @@ export class RiftScene extends Phaser.Scene {
       const tx = pos.x + (i > 0 ? (Math.random() - 0.5) * 70 : 0);
       const ty = pos.y + (i > 0 ? (Math.random() - 0.5) * 70 : 0);
 
-      // Jagged tectonic ground cracks visual
-      const g = this.add.graphics().setDepth(8);
-      g.fillStyle(0x1c0f06, 0.3);
-      g.fillCircle(tx, ty, radius * 0.7);
-      g.lineStyle(1.5, 0xfbbf24, 0.4);
-      g.strokeCircle(tx, ty, radius);
-      g.lineStyle(2.5, 0xd97706, 0.95);
-      for (let ray = 0; ray < 7; ray++) {
-        const ang = (Math.PI * 2 * ray) / 7 + (Math.random() - 0.5) * 0.3;
-        const midX = tx + Math.cos(ang + 0.14) * (radius * 0.5);
-        const midY = ty + Math.sin(ang + 0.14) * (radius * 0.5);
-        const endX = tx + Math.cos(ang) * (radius * 0.95);
-        const endY = ty + Math.sin(ang) * (radius * 0.95);
-        g.lineBetween(tx, ty, midX, midY);
-        g.lineBetween(midX, midY, endX, endY);
-      }
-      this.spawnAdditiveBurstVfx(tx, ty, 2, radius * 2.05, 420);
-      this.tweens.add({
-        targets: g,
-        alpha: 0,
-        duration: 460,
-        onComplete: () => g.destroy(),
-      });
+      this.spawnRockSpikes(tx, ty, radius);
+      this.spawnAdditiveBurstVfx(tx, ty, 2, radius * 1.5, 320);
 
       for (const enemy of enemies) {
         if (!enemy.active) continue;
@@ -4558,7 +4569,7 @@ export class RiftScene extends Phaser.Scene {
   }
 
   private castGaleBlades(level: number): void {
-    const count = level >= 3 ? 4 : level >= 2 ? 3 : 2;
+    const count = level >= 3 ? 3 : level >= 2 ? 2 : 1;
     const target = this.findNearestEnemy(440);
     const baseAngle = target
       ? Math.atan2(target.y - this.player.y, target.x - this.player.x)
@@ -4566,7 +4577,7 @@ export class RiftScene extends Phaser.Scene {
     const dmg = this.getEffectiveAttack() * (level >= 3 ? 1.38 : level >= 2 ? 1.18 : 1.0);
 
     for (let i = 0; i < count; i++) {
-      const ang = baseAngle + (Math.PI * 2 * i) / count;
+      const ang = baseAngle + (i - (count - 1) / 2) * 0.9;
       this.activeBoomerangs.push({
         x: this.player.x,
         y: this.player.y,
@@ -4574,11 +4585,11 @@ export class RiftScene extends Phaser.Scene {
         startY: this.player.y,
         dirX: Math.cos(ang),
         dirY: Math.sin(ang),
-        speed: level >= 2 ? 410 : 355,
-        maxDist: 255,
+        speed: 92,
+        maxDist: level >= 3 ? 58 : level >= 2 ? 52 : 46,
         returning: false,
         spinAngle: ang,
-        lifeMs: 2200,
+        lifeMs: 2600,
         damage: dmg,
         hitOutIds: new Set(),
         hitBackIds: new Set(),
@@ -4753,6 +4764,10 @@ export class RiftScene extends Phaser.Scene {
             }
             const hazardSrc =
               h.kind === 'cinder' ? 'ember_zone' : h.kind === 'magma' ? 'magma_field' : h.kind;
+            if (h.kind === 'cinder' || h.kind === 'magma') {
+              enemy.setData('burnUntilMs', this.elapsedMs + 2000);
+              enemy.setData('burnDmg', h.damage * 0.3);
+            }
             this.damageEnemy(enemy, h.damage, el, h.isFusion, hazardSrc);
           }
         }
@@ -4775,21 +4790,17 @@ export class RiftScene extends Phaser.Scene {
       }
       w.x += w.vx * dtSec;
       w.y += w.vy * dtSec;
-
-      const fade = Math.min(1, w.lifeMs / 350);
-      this.fxGraphics.lineStyle(9, 0x0284c7, 0.65 * fade);
-      this.fxGraphics.beginPath();
-      this.fxGraphics.arc(w.x, w.y, w.width * 0.65, w.angle - 0.95, w.angle + 0.95, false);
-      this.fxGraphics.strokePath();
-      this.fxGraphics.lineStyle(3.5, 0x7dd3fc, 0.98 * fade);
-      this.fxGraphics.beginPath();
-      this.fxGraphics.arc(w.x, w.y, w.width * 0.65, w.angle - 0.8, w.angle + 0.8, false);
-      this.fxGraphics.strokePath();
+      w.width += 34 * dtSec;
+      this.drawWaterWave(w.x, w.y, w.angle, w.width, Math.min(1, w.lifeMs / 350));
 
       for (const enemy of [...enemies]) {
         if (!enemy.active || w.hitIds.has(enemy)) continue;
         if (Phaser.Math.Distance.Between(w.x, w.y, enemy.x, enemy.y) <= w.width * 0.82) {
           w.hitIds.add(enemy);
+          if (!enemy.getData('isBoss')) {
+            enemy.x += Math.cos(w.angle) * 58;
+            enemy.y += Math.sin(w.angle) * 58;
+          }
           enemy.setData('chillUntilMs', Math.max((enemy.getData('chillUntilMs') as number) || 0, this.elapsedMs + 2400));
           this.damageEnemy(enemy, w.damage, 'Water', false, 'tidal_wave');
         }
@@ -4810,48 +4821,34 @@ export class RiftScene extends Phaser.Scene {
         this.activeBoomerangs.splice(i, 1);
         continue;
       }
-      b.spinAngle += dt * 0.022;
+      b.spinAngle += dt * 0.012;
+      b.x += b.dirX * b.speed * dtSec;
+      b.y += b.dirY * b.speed * dtSec;
+      const radius = b.maxDist;
+      this.drawTornado(b.x, b.y, radius, b.spinAngle, Math.min(1, b.lifeMs / 400));
 
-      if (!b.returning) {
-        b.x += b.dirX * b.speed * dtSec;
-        b.y += b.dirY * b.speed * dtSec;
-        if (Phaser.Math.Distance.Between(b.startX, b.startY, b.x, b.y) >= b.maxDist) {
-          b.returning = true;
-        }
-      } else {
-        const dx = this.player.x - b.x;
-        const dy = this.player.y - b.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist <= 26) {
-          this.activeBoomerangs.splice(i, 1);
-          continue;
-        }
-        b.x += (dx / dist) * (b.speed * 1.15) * dtSec;
-        b.y += (dy / dist) * (b.speed * 1.15) * dtSec;
-      }
+      b.tickMs = (b.tickMs ?? 0) - dt;
+      const tick = b.tickMs <= 0;
+      if (tick) b.tickMs = 350;
 
-      // Draw spinning emerald wind crescent sickle
-      this.fxGraphics.lineStyle(5, 0x34d399, 0.92);
-      this.fxGraphics.beginPath();
-      this.fxGraphics.arc(b.x, b.y, 17, b.spinAngle, b.spinAngle + 2.3, false);
-      this.fxGraphics.strokePath();
-      this.fxGraphics.lineStyle(2.2, 0xecfdf5, 1);
-      this.fxGraphics.beginPath();
-      this.fxGraphics.arc(b.x, b.y, 17, b.spinAngle + 0.3, b.spinAngle + 1.9, false);
-      this.fxGraphics.strokePath();
-
-      const hitSet = b.returning ? b.hitBackIds : b.hitOutIds;
+      // The funnel drags nearby enemies into its core, which sets up area attacks
       for (const enemy of [...enemies]) {
-        if (!enemy.active || hitSet.has(enemy)) continue;
-        if (Phaser.Math.Distance.Between(b.x, b.y, enemy.x, enemy.y) <= 30) {
-          hitSet.add(enemy);
-          this.damageEnemy(enemy, b.damage, 'Wind', false, 'gale_blades');
+        if (!enemy.active) continue;
+        const dist = Phaser.Math.Distance.Between(b.x, b.y, enemy.x, enemy.y);
+        if (dist <= radius * 1.8 && dist > 10 && !enemy.getData('isBoss')) {
+          enemy.x += ((b.x - enemy.x) / dist) * 120 * dtSec;
+          enemy.y += ((b.y - enemy.y) / dist) * 120 * dtSec;
+        }
+        if (tick && dist <= radius) {
+          this.damageEnemy(enemy, b.damage * 0.4, 'Wind', false, 'gale_blades');
         }
       }
-      for (const crate of [...crates]) {
-        if (!crate.active) continue;
-        if (Phaser.Math.Distance.Between(b.x, b.y, crate.x, crate.y) <= 30) {
-          this.damageSupplyCrate(crate, 1);
+      if (tick) {
+        for (const crate of [...crates]) {
+          if (!crate.active) continue;
+          if (Phaser.Math.Distance.Between(b.x, b.y, crate.x, crate.y) <= radius) {
+            this.damageSupplyCrate(crate, 1);
+          }
         }
       }
     }
@@ -5189,6 +5186,161 @@ export class RiftScene extends Phaser.Scene {
     g.lineBetween(px(-5, 0), py(-5, 0), px(-12, 0), py(-12, 0));
   }
 
+  /** A cresting wave: filled water body, bright foam lip and spray. */
+  private drawWaterWave(x: number, y: number, angle: number, width: number, fade: number): void {
+    const g = this.fxGraphics;
+    const steps = 14;
+    const crest = (spread: number, depth: number, lag: number) => {
+      const pts: Phaser.Math.Vector2[] = [];
+      for (let i = 0; i <= steps; i++) {
+        const k = (i / steps) * 2 - 1;
+        const ripple = Math.sin(i * 1.9 + this.elapsedMs * 0.02) * 3;
+        const u = width * 0.55 * (1 - k * k * 0.75) - lag + ripple;
+        const v = k * width * spread;
+        pts.push(
+          new Phaser.Math.Vector2(x + Math.cos(angle) * u - Math.sin(angle) * v, y + Math.sin(angle) * u + Math.cos(angle) * v)
+        );
+      }
+      for (let i = steps; i >= 0; i--) {
+        const k = (i / steps) * 2 - 1;
+        const u = width * 0.55 * (1 - k * k * 0.75) - lag - depth * (1 - k * k);
+        const v = k * width * spread;
+        pts.push(
+          new Phaser.Math.Vector2(x + Math.cos(angle) * u - Math.sin(angle) * v, y + Math.sin(angle) * u + Math.cos(angle) * v)
+        );
+      }
+      return pts;
+    };
+
+    g.fillStyle(0x075985, 0.45 * fade);
+    g.fillPoints(crest(1.0, width * 0.95, 8), true);
+    g.fillStyle(0x0ea5e9, 0.7 * fade);
+    g.fillPoints(crest(0.88, width * 0.55, 2), true);
+    g.fillStyle(0xbae6fd, 0.9 * fade);
+    g.fillPoints(crest(0.82, width * 0.16, 0), true);
+
+    for (let i = 0; i < 12; i++) {
+      const k = (i / 11) * 2 - 1;
+      const u = width * 0.55 * (1 - k * k * 0.75) + 4 + ((this.elapsedMs * 0.05 + i * 7) % 12);
+      const v = k * width * 0.85;
+      g.fillStyle(0xffffff, 0.85 * fade);
+      g.fillCircle(
+        x + Math.cos(angle) * u - Math.sin(angle) * v,
+        y + Math.sin(angle) * u + Math.cos(angle) * v,
+        1.5 + (i % 3)
+      );
+    }
+  }
+
+  /** Stacked swirling rings that widen upward, like a small tornado. */
+  private drawTornado(x: number, y: number, radius: number, spin: number, fade: number): void {
+    const g = this.fxGraphics;
+    g.fillStyle(0x0f172a, 0.3 * fade);
+    g.fillEllipse(x, y + 4, radius * 1.3, radius * 0.45);
+
+    const layers = 7;
+    for (let i = 0; i < layers; i++) {
+      const k = i / (layers - 1);
+      const w = radius * (0.35 + k * 1.35);
+      const cx = x + Math.sin(spin * 1.4 + i * 0.8) * 7 * k;
+      const cy = y - k * radius * 1.5;
+      g.fillStyle(0xa7f3d0, 0.1 * fade);
+      g.fillEllipse(cx, cy, w, w * 0.34);
+      for (let arc = 0; arc < 2; arc++) {
+        const start = spin * 2.2 + i * 0.9 + arc * Math.PI;
+        g.lineStyle(2.5 + k * 2, arc ? 0xecfdf5 : 0x6ee7b7, 0.85 * fade);
+        g.beginPath();
+        for (let step = 0; step <= 8; step++) {
+          const a = start + (step / 8) * 2.1;
+          const px = cx + Math.cos(a) * w * 0.5;
+          const py = cy + Math.sin(a) * w * 0.17;
+          if (step === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.strokePath();
+      }
+    }
+
+    // Debris orbiting the base
+    for (let i = 0; i < 6; i++) {
+      const a = spin * 3 + i * 1.05;
+      g.fillStyle(0x94a3b8, 0.9 * fade);
+      g.fillRect(x + Math.cos(a) * radius * 0.9, y - 6 + Math.sin(a) * radius * 0.3, 3, 3);
+    }
+  }
+
+  /** Stone spikes punching out of the floor. */
+  private spawnRockSpikes(x: number, y: number, radius: number): void {
+    const g = this.add.graphics({ x, y }).setDepth(8);
+    g.lineStyle(3, 0x1c0f06, 0.85);
+    for (let i = 0; i < 7; i++) {
+      const a = (Math.PI * 2 * i) / 7 + 0.2;
+      g.lineBetween(0, 0, Math.cos(a) * radius * 0.95, Math.sin(a) * radius * 0.95);
+    }
+    const spikes: Array<[number, number, number]> = [[0, 0, radius * 0.34]];
+    for (let i = 0; i < 9; i++) {
+      const a = (Math.PI * 2 * i) / 9;
+      spikes.push([Math.cos(a) * radius * 0.66, Math.sin(a) * radius * 0.66, radius * (i % 2 ? 0.22 : 0.29)]);
+    }
+    spikes.sort((p, q) => p[1] - q[1]);
+    for (const [sx, sy, h] of spikes) {
+      const w = h * 0.45;
+      g.fillStyle(0x000000, 0.35);
+      g.fillEllipse(sx, sy + 3, w * 2.6, w);
+      g.fillStyle(0xa8a29e, 1);
+      g.fillTriangle(sx - w, sy, sx, sy - h * 1.35, sx, sy + w * 0.35);
+      g.fillStyle(0x57534e, 1);
+      g.fillTriangle(sx, sy - h * 1.35, sx + w, sy, sx, sy + w * 0.35);
+      g.lineStyle(1.5, 0xfbbf24, 0.8);
+      g.lineBetween(sx - w, sy, sx, sy - h * 1.35);
+    }
+    g.setScale(0.35);
+    this.tweens.add({ targets: g, scaleX: 1, scaleY: 1, duration: 150, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: g, alpha: 0, delay: 420, duration: 260, onComplete: () => g.destroy() });
+  }
+
+  /** Thick jagged bolt with side forks and an impact flash. */
+  private drawLightningBolt(
+    g: Phaser.GameObjects.Graphics,
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    glow: number,
+    scale: number
+  ): void {
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const nx = -(y2 - y1) / len;
+    const ny = (x2 - x1) / len;
+    const segs = Math.max(4, Math.round(len / 28));
+    const pts: Array<[number, number]> = [[x1, y1]];
+    for (let i = 1; i < segs; i++) {
+      const k = i / segs;
+      const off = (i % 2 ? 1 : -1) * (6 + Math.random() * 14);
+      pts.push([x1 + (x2 - x1) * k + nx * off, y1 + (y2 - y1) * k + ny * off]);
+    }
+    pts.push([x2, y2]);
+
+    const passes: Array<[number, number, number]> = [[14, glow, 0.25], [7, glow, 0.8], [2.5, 0xffffff, 1]];
+    for (const [width, color, alpha] of passes) {
+      g.lineStyle(width * scale, color, alpha);
+      for (let i = 1; i < pts.length; i++) g.lineBetween(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
+    }
+    g.lineStyle(2 * scale, glow, 0.8);
+    for (let i = 2; i < pts.length - 1; i += 3) {
+      const [px, py] = pts[i];
+      const side = i % 2 ? 1 : -1;
+      const mx = px + nx * side * 16 + Math.random() * 10 - 5;
+      const my = py + ny * side * 16 + Math.random() * 10 - 5;
+      g.lineBetween(px, py, mx, my);
+      g.lineBetween(mx, my, mx + nx * side * 10, my + ny * side * 10 + 12);
+    }
+    g.fillStyle(glow, 0.45);
+    g.fillCircle(x2, y2, 22 * scale);
+    g.fillStyle(0xffffff, 0.9);
+    g.fillCircle(x2, y2, 8 * scale);
+  }
+
   private updateOrbitingBlades(level: number, dt: number): void {
     const evolved = this.evolvedSkills.has('orbiting_blades');
     const count = evolved ? 5 : level >= 4 ? 4 : level >= 2 ? 3 : 2;
@@ -5304,13 +5456,14 @@ export class RiftScene extends Phaser.Scene {
 
     if (hitList.length === 0) return;
 
-    const line = this.add.graphics().setDepth(15);
-    line.lineStyle(evolved ? 3.5 : 2.5, evolved ? 0xfbbf24 : 0x38bdf8, 0.95);
-    let prevX = this.player.x;
-    let prevY = this.player.y;
+    const bolt = this.add.graphics().setDepth(15).setBlendMode(Phaser.BlendModes.ADD);
+    const glow = evolved ? 0xfbbf24 : 0x38bdf8;
+    // Strike from the sky, then jump from victim to victim
+    let prevX = hitList[0].x - 30;
+    let prevY = hitList[0].y - 260;
 
     for (const target of hitList) {
-      line.lineBetween(prevX, prevY, target.x, target.y);
+      this.drawLightningBolt(bolt, prevX, prevY, target.x, target.y, glow, evolved ? 1.35 : 1);
       prevX = target.x;
       prevY = target.y;
       if (evolved && !target.getData('isBoss')) {
@@ -5320,10 +5473,11 @@ export class RiftScene extends Phaser.Scene {
     }
 
     this.tweens.add({
-      targets: line,
+      targets: bolt,
       alpha: 0,
-      duration: 180,
-      onComplete: () => line.destroy(),
+      duration: 240,
+      ease: 'Cubic.easeIn',
+      onComplete: () => bolt.destroy(),
     });
   }
 

@@ -4,8 +4,8 @@ Drop any `.mp3` files with the exact filenames below into this folder and refres
 The hybrid audio engine automatically detects real audio files, streams music with smooth crossfades, decodes SFX into low-latency Web Audio buffers with subtle pitch variation, and falls back to the built-in synth only for filenames that are not present yet.
 
 ## 1. Music Tracks (Looping MP3s)
-- `bgm_hub.mp3` — Calm lounge / chill Persona-style Hub menu theme
-- `bgm_battle.mp3` — Persona 5 (*Last Surprise*) style acid-jazz / funk-rock battle theme
+- `bgm_hub.mp3` — Calm lounge hub menu theme
+- `bgm_battle.mp3` — Original energetic acid-jazz / funk-rock battle theme
 - `bgm_boss.mp3` — Intense hard-rock / symphonic Boss & Elite escalation theme
 
 ## 2. Core Combat & UI SFX

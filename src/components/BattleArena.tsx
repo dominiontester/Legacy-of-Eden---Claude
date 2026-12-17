@@ -104,6 +104,13 @@ export function BattleArena({
     dramatic: boolean;
   } | null>(null);
   const [dashTutorialPrompt, setDashTutorialPrompt] = useState(false);
+  const [autoAssist, setAutoAssist] = useState(() => {
+    try {
+      return window.localStorage.getItem('loe_auto_assist') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [assistTutorialPrompt, setAssistTutorialPrompt] = useState(false);
   const [evolvedToast, setEvolvedToast] = useState<string | null>(null);
   const [awakePromptBossName, setAwakePromptBossName] = useState<string | null>(null);
@@ -417,6 +424,30 @@ export function BattleArena({
     sceneRef.current?.triggerSquadAssist();
   };
 
+  const toggleAutoAssist = () => {
+    setAutoAssist((on) => {
+      try {
+        window.localStorage.setItem('loe_auto_assist', on ? '0' : '1');
+      } catch {
+        // storage can be unavailable in private windows
+      }
+      return !on;
+    });
+  };
+
+  // Double-tap on the frozen dash tutorial; the hero sits at the centre of the view
+  const lastTutorialTap = useRef(0);
+  const handleTutorialTap = (e: React.PointerEvent<HTMLDivElement>) => {
+    const now = e.timeStamp;
+    if (now - lastTutorialTap.current > 350) {
+      lastTutorialTap.current = now;
+      return;
+    }
+    const box = e.currentTarget.getBoundingClientRect();
+    setDashTutorialPrompt(false);
+    sceneRef.current?.triggerDash(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
+  };
+
   const handleTriggerAwake = () => {
     if (!awakePromptBossName) return;
     awakeTriggeredRef.current = true;
@@ -502,6 +533,12 @@ export function BattleArena({
   const dashReady = hud.dashReadyPct >= 100 || dashTutorialPrompt;
   const assistOnField = hud.assistActiveSec > 0;
   const assistReady = (!assistOnField && hud.assistReadyPct >= 100) || assistTutorialPrompt;
+
+  useEffect(() => {
+    if (autoAssist && assistReady && !assistTutorialPrompt && !paused && !upgradeChoices && !summary) {
+      sceneRef.current?.triggerSquadAssist();
+    }
+  }, [autoAssist, assistReady, assistTutorialPrompt, paused, upgradeChoices, summary]);
 
   const assistPortraitId =
     activeAssistId === 'elena_voss' ? 'char_elena_voss' : 'char_isabella_brooks';
@@ -850,15 +887,14 @@ export function BattleArena({
 
         {/* Stage 1-1 Mid-Run Red-Zone Evasive Dash Tutorial Prompt */}
         {dashTutorialPrompt && (
-          <div className="pointer-events-none absolute inset-0 z-25 bg-black/45 flex flex-col items-end justify-end pb-24 px-4">
+          <div onPointerDown={handleTutorialTap} className="absolute inset-0 touch-none z-25 bg-black/45 flex flex-col items-end justify-end pb-24 px-4">
             <div className="cut-panel max-w-[295px] p-3.5 border-sky-400/70 space-y-1">
               <div className="font-tactical font-extrabold text-[11px] text-sky-300 uppercase tracking-[0.16em]">
                 AURA · Danger Zone Detected
               </div>
               <p className="text-xs text-[#F4EDE2] leading-snug">
-                Heavy strike incoming inside the red zone. Press{' '}
-                <span className="font-mono text-sky-200">Space</span> or tap{' '}
-                <span className="text-sky-300 font-bold">DASH</span> to evade!
+                Heavy strike incoming inside the red zone. <span className="text-sky-300 font-bold">Double-tap</span> where you want
+                to dash (or press <span className="font-mono text-sky-200">Space</span>).
               </p>
             </div>
           </div>
@@ -914,9 +950,9 @@ export function BattleArena({
           </div>
         )}
 
-        {/* Clean Bottom-Right Tactile Controls (Hidden until unlocked in Stage 1-1 or during AWAKE) */}
-        {(hud.assistUnlocked || hud.dashUnlocked) && !awakePromptBossName && !awakeBursting && (
-          <div className="pointer-events-none absolute bottom-4 right-4 z-30 flex items-end gap-3">
+        {/* One-thumb Assist Control (Hidden until unlocked in Stage 1-1 or during AWAKE) */}
+        {hud.assistUnlocked && !awakePromptBossName && !awakeBursting && (
+          <div className="pointer-events-none absolute bottom-3 inset-x-0 z-30 flex items-end justify-center gap-3">
             {hud.assistUnlocked && (
               <div className="flex flex-col items-center gap-1">
                 {assistOnField && (
@@ -929,7 +965,7 @@ export function BattleArena({
                   onClick={handleAssist}
                   disabled={!assistReady}
                   aria-label={`Squad Assist (${assistLabel})`}
-                  className={`pointer-events-auto relative overflow-hidden w-14 h-14 rounded-full border-2 flex items-center justify-center transition-all ${
+                  className={`pointer-events-auto relative overflow-hidden w-16 h-16 rounded-full border-2 flex items-center justify-center transition-all ${
                     assistTutorialPrompt
                       ? 'border-rose-400 ring-4 ring-rose-500/55 scale-105 shadow-xl cursor-pointer animate-bounce'
                       : assistOnField
@@ -973,30 +1009,16 @@ export function BattleArena({
               </div>
             )}
 
-            {hud.dashUnlocked && (
+            {hud.assistUnlocked && (
               <button
                 type="button"
-                onClick={handleDash}
-                disabled={!dashReady}
-                aria-label="Tactical Dash"
-                className={`pointer-events-auto relative overflow-hidden w-14 h-14 rounded-full border-2 flex flex-col items-center justify-center transition-all ${
-                  dashTutorialPrompt
-                    ? 'bg-sky-500/35 border-sky-300 text-white ring-4 ring-sky-400/55 scale-105 shadow-xl cursor-pointer animate-bounce'
-                    : dashReady
-                    ? 'bg-[#0C1926]/85 hover:bg-[#13293E] border-sky-400 text-white shadow-lg shadow-sky-500/20 active:scale-95 cursor-pointer'
-                    : 'bg-black/75 border-white/15 text-slate-400 cursor-not-allowed'
+                onClick={toggleAutoAssist}
+                aria-pressed={autoAssist}
+                className={`pointer-events-auto min-h-[40px] px-3 rounded-full border text-[11px] font-tactical font-extrabold uppercase tracking-[0.12em] cursor-pointer ${
+                  autoAssist ? 'bg-[#D9A441] border-[#F3CA6E] text-black' : 'bg-black/70 border-white/25 text-slate-300'
                 }`}
               >
-                {!dashReady && (
-                  <div
-                    className="absolute bottom-0 left-0 right-0 bg-sky-500/25 transition-all duration-100"
-                    style={{ height: `${hud.dashReadyPct}%` }}
-                  />
-                )}
-                <GameIcon name="dash" className={`w-4 h-4 relative z-10 ${dashReady ? 'text-sky-200' : 'text-slate-500'}`} />
-                <span className="font-tactical text-[10px] font-extrabold uppercase tracking-[0.12em] relative z-10 mt-0.5">
-                  {dashReady ? 'DASH' : `${hud.dashReadyPct}%`}
-                </span>
+                Auto {autoAssist ? 'On' : 'Off'}
               </button>
             )}
           </div>

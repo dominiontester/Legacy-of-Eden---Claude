@@ -85,3 +85,11 @@ Applies **only** when `stage.id === '1-1'` and Stage 1-1 has not been cleared ye
   - Duplicates stack automatically (`+15 CR` salvage) and merge upward: `Common -> Uncommon -> Rare` (Maps 1–3), `Epic` (Map 4+), `Legendary` (Map 8+).
 - **Ranks:** `F` (0 XP) → `E` (150 XP) → `D` (400 XP) → `C` (800 XP) → `B` (1500 XP) → `A` (2600 XP) → `S` (4400 XP) → `SS` (7000 XP) → `SSS` (**Apex Sovereign**, 10500 XP). Hub displays current Rank cleanly without confusing "Next Rank" labels.
 - **Base Patrol Income:** Uncapped slow AFK credits (`+1 CR/min` base + Squad Bond bonus) housed exclusively inside `Sector Zero -> Train & Patrol`.
+
+## One-Thumb Controls (current)
+- Drag to move. **Double-tap** to dash toward the tapped spot (Space/Shift on desktop). There is no dash button.
+- Squad Assist is one bottom-centre button with an **Auto** toggle.
+
+## Element identities
+- Fire: burning ground, enemies keep burning. Earth: stone spikes, burst + stun. Water: cresting wave, knockback + slow.
+- Wind: whirlwind, pulls enemies together. Lightning: sky bolt that chains.

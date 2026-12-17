@@ -57,7 +57,7 @@ export const WEAPON_EVOLUTION_RECIPES: WeaponEvolutionRecipe[] = [
   },
   {
     id: 'cataclysm_pulse',
-    name: 'Cataclysmic Dominion',
+    name: 'Cataclysmic Resonance',
     baseSkillId: 'rift_nova',
     baseMaxLevel: 4,
     pairedPassiveId: 'vital_core',
