@@ -345,6 +345,7 @@ export class RiftScene extends Phaser.Scene {
   private hudSyncTimerMs = 0;
   private playerInvulnMs = 0;
   private activeDamageTexts = 0;
+  public showDamageNumbers = true;
   private lastShakeAtMs = 0;
 
   private isBossStage = false;
@@ -1831,7 +1832,7 @@ export class RiftScene extends Phaser.Scene {
   private buildArenaFloor(): void {
     const texKey = this.textures.exists('arena_floor') ? 'arena_floor' : 'floor_grid_fallback';
     this.arenaFloorTile = this.add
-      .tileSprite(210, 370, 480, 820, texKey)
+      .tileSprite(210, this.scale.height / 2, 480, this.scale.height + 80, texKey)
       .setScrollFactor(0)
       .setTileScale(0.62)
       .setDepth(0)
@@ -2589,7 +2590,7 @@ export class RiftScene extends Phaser.Scene {
     const angle = Math.random() * Math.PI * 2;
     const dist = isBoss ? 280 : isEliteVisual ? 275 : 320 + Math.random() * 90;
     const spawnX = customPos ? customPos.x : this.player.x + Math.cos(angle) * dist;
-    const spawnY = customPos ? customPos.y : this.player.y + Math.sin(angle) * dist;
+    const spawnY = customPos ? customPos.y : this.player.y + Math.sin(angle) * dist * (this.scale.height / 740);
 
     const hasReal = (key: string) => this.textures.exists(key);
     let tex = 'enemy_crawler';
@@ -5693,10 +5694,12 @@ export class RiftScene extends Phaser.Scene {
     element: ElementType = 'Physical',
     isWeak = false
   ): void {
-    if (this.activeDamageTexts >= 14) return;
+    if (!this.showDamageNumbers) return;
+    // Keep the field readable: ordinary hits are capped lower than crits and weak hits
+    if (this.activeDamageTexts >= (isCrit || isWeak ? 10 : 6)) return;
     this.activeDamageTexts += 1;
 
-    const textStr = isWeak ? `${dmg} WEAK!` : isCrit ? `${dmg}!` : `${dmg}`;
+    const textStr = isWeak ? `${dmg}!` : isCrit ? `${dmg}!` : `${dmg}`;
     const color = isWeak
       ? ELEMENT_TEXT_COLOR[element]
       : isCrit
@@ -5814,7 +5817,6 @@ export class RiftScene extends Phaser.Scene {
           duration: 340,
           onComplete: () => burst.destroy(),
         });
-        this.spawnStatusPopup(this.player.x, this.player.y - 42, 'AURA OVERDRIVE!', '#fbbf24');
       }
     }
 
@@ -6267,7 +6269,7 @@ export class RiftScene extends Phaser.Scene {
 
     // Dark atmospheric obsidian veil locked to viewport over infinite arena
     this.awakeOverlayRect = this.add
-      .rectangle(210, 370, 520, 860, 0x05070c, 0)
+      .rectangle(210, this.scale.height / 2, 520, this.scale.height + 120, 0x05070c, 0)
       .setScrollFactor(0)
       .setDepth(18);
     this.tweens.add({

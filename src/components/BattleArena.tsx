@@ -214,6 +214,11 @@ export function BattleArena({
 
     const scene = new RiftScene();
     sceneRef.current = scene;
+    try {
+      scene.showDamageNumbers = localStorage.getItem('loe_damage_numbers') !== '0';
+    } catch {
+      /* default stays on */
+    }
 
     const bridge: ArenaBridge = {
       stage: cfg.stage,
@@ -314,11 +319,15 @@ export function BattleArena({
       },
     };
 
+    // Match the device's portrait ratio so no black bands are left under the playfield
+    const ratio = container.clientWidth > 0 ? container.clientHeight / container.clientWidth : 0;
+    const gameHeight = Math.round(Math.min(960, Math.max(740, 420 * ratio)));
+
     const phaserGame = new Phaser.Game({
       type: Phaser.AUTO,
       parent: container,
       width: 420,
-      height: 740,
+      height: gameHeight,
       backgroundColor: '#0A0C10',
       render: {
         antialias: false,
@@ -422,6 +431,29 @@ export function BattleArena({
       setAssistTutorialPrompt(false);
     }
     sceneRef.current?.triggerSquadAssist();
+  };
+
+  const [damageNumbers, setDamageNumbers] = useState(() => {
+    try {
+      return localStorage.getItem('loe_damage_numbers') !== '0';
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    if (sceneRef.current) sceneRef.current.showDamageNumbers = damageNumbers;
+  }, [damageNumbers]);
+
+  const toggleDamageNumbers = () => {
+    setDamageNumbers((on) => {
+      try {
+        localStorage.setItem('loe_damage_numbers', on ? '0' : '1');
+      } catch {
+        /* preference is per-device only */
+      }
+      return !on;
+    });
   };
 
   const toggleAutoAssist = () => {
@@ -604,57 +636,43 @@ export function BattleArena({
           />
         )}
 
-        {/* Bespoke Top Combat HUD */}
-        <div className="pointer-events-none absolute top-0 inset-x-0 z-20 p-3 pt-safe space-y-2 bg-gradient-to-b from-[#07080C]/92 via-[#07080C]/55 to-transparent">
-          {/* Row 1: HP + Mission Clock/Kills + Pause */}
-          <div className="flex items-center gap-2.5">
-            <div className="flex-1 space-y-1">
-              <div className="flex items-center justify-between text-[11px] font-tactical font-bold tracking-[0.12em] uppercase tabular-nums">
-                <span className="text-[#F4EDE2]">
-                  HP <span className="font-mono text-[11px]">{hud.hp}/{hud.maxHp}</span>
-                </span>
-                <span className="text-[#F3CA6E]">Lv.{hud.level}</span>
-              </div>
-              <div className="gauge-track h-2.5 overflow-hidden">
-                <div
-                  className="gauge-fill h-full bg-gradient-to-r from-[#9F1239] via-[#E11D48] to-[#FB7185] transition-all duration-150"
-                  style={{ width: `${hpPct}%` }}
-                />
-              </div>
-            </div>
+        {/* Top Combat HUD: XP hairline, one status row, rift closure */}
+        <div className="pointer-events-none absolute top-0 inset-x-0 z-20 p-2.5 pt-safe space-y-1.5 bg-gradient-to-b from-[#07080C]/80 to-transparent">
+          <div className="gauge-track h-1 overflow-hidden border-0">
+            <div
+              className="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-150"
+              style={{ width: `${xpPct}%` }}
+            />
+          </div>
 
-            <div className="cut-panel-subtle px-2.5 py-1 min-w-[82px] text-center">
-              <div className="text-[11px] font-mono font-bold tabular-nums text-[#F4EDE2] leading-tight">
-                {formatClock(hud.elapsedSec)}
-              </div>
-              <div className="text-[10px] font-tactical font-bold uppercase tracking-[0.12em] tabular-nums text-[#D9A441] leading-tight">
-                {hud.kills} Slain
-              </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-tactical font-extrabold uppercase tracking-[0.1em] text-[#F3CA6E]">
+              Lv.{hud.level}
+            </span>
+            <div className="relative flex-1 gauge-track h-3.5 overflow-hidden">
+              <div
+                className="gauge-fill h-full bg-gradient-to-r from-[#9F1239] via-[#E11D48] to-[#FB7185] transition-all duration-150"
+                style={{ width: `${hpPct}%` }}
+              />
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] leading-none font-mono font-bold tabular-nums text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+                {hud.hp}/{hud.maxHp}
+              </span>
             </div>
-
+            <span className="text-[12px] font-mono font-bold tabular-nums text-[#F4EDE2]">
+              {formatClock(hud.elapsedSec)}
+            </span>
             <button
               type="button"
               onClick={handleTogglePause}
               aria-label="Pause battle"
-              className="cut-btn-dark pointer-events-auto min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F3CA6E] cursor-pointer"
+              className="cut-btn-dark pointer-events-auto min-w-[40px] min-h-[40px] flex items-center justify-center text-[#F3CA6E] cursor-pointer"
             >
               <GameIcon name="pause" className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Row 2: Rift Closure Gauge & XP Filament */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px] font-tactical font-bold uppercase tracking-[0.12em]">
-              <span className={hud.eliteSurgeActive ? 'text-rose-300' : 'text-[#D9A441]'}>
-                {hud.eliteSurgeActive
-                  ? `Elite Surge · ${hud.eliteSurgeRemaining} Remaining`
-                  : 'Rift Closure'}
-              </span>
-              <span className="font-mono tabular-nums text-[#F4EDE2] font-semibold">
-                {hud.riftClosurePct}%
-              </span>
-            </div>
-            <div className="gauge-track h-2 overflow-hidden">
+          <div className="flex items-center gap-2 text-[10px] font-mono font-bold tabular-nums">
+            <div className="flex-1 gauge-track h-1.5 overflow-hidden">
               <div
                 className={`gauge-fill h-full transition-all duration-200 ${
                   hud.eliteSurgeActive
@@ -664,26 +682,20 @@ export function BattleArena({
                 style={{ width: `${hud.riftClosurePct}%` }}
               />
             </div>
-
-            <div className="gauge-track h-1 overflow-hidden border-0">
-              <div
-                className="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-150"
-                style={{ width: `${xpPct}%` }}
-              />
-            </div>
-
-            {hud.overdriveSec > 0 ? (
-              <div className="flex items-center justify-between text-[11px] font-tactical font-extrabold uppercase tracking-[0.14em] tabular-nums text-[#F3CA6E] pt-0.5">
-                <span>AURA OVERDRIVE · +18% SPD · +22% TEMPO</span>
-                <span className="font-mono">{hud.overdriveSec.toFixed(1)}s</span>
-              </div>
-            ) : hud.killStreak >= 12 ? (
-              <div className="flex items-center justify-between text-[11px] font-tactical font-bold uppercase tracking-[0.12em] tabular-nums text-sky-300/90 pt-0.5">
-                <span>Kill Streak</span>
-                <span className="font-mono">{hud.killStreak} / 40</span>
-              </div>
-            ) : null}
+            <span className={hud.eliteSurgeActive ? 'text-rose-300' : 'text-[#D9A441]'}>
+              {hud.eliteSurgeActive ? `ELITE ${hud.eliteSurgeRemaining}` : `RIFT ${hud.riftClosurePct}%`}
+            </span>
           </div>
+
+          {hud.overdriveSec > 0 ? (
+            <div className="text-center text-[11px] font-tactical font-extrabold uppercase tracking-[0.14em] tabular-nums text-[#F3CA6E]">
+              Overdrive {Math.ceil(hud.overdriveSec)}s
+            </div>
+          ) : hud.killStreak >= 25 ? (
+            <div className="text-center text-[10px] font-tactical font-bold uppercase tracking-[0.12em] tabular-nums text-sky-300/90">
+              Streak {hud.killStreak}/40
+            </div>
+          ) : null}
 
           {/* Weapon Evolution & Elemental Fusion Toast */}
           {evolvedToast && (
@@ -955,11 +967,6 @@ export function BattleArena({
           <div className="pointer-events-none absolute bottom-3 inset-x-0 z-30 flex items-end justify-center gap-3">
             {hud.assistUnlocked && (
               <div className="flex flex-col items-center gap-1">
-                {assistOnField && (
-                  <span className="cut-panel-subtle px-2 py-0.5 border-[#D9A441]/70 text-[10px] font-mono font-bold tabular-nums text-[#F3CA6E]">
-                    ACTIVE · {hud.assistActiveSec.toFixed(1)}s
-                  </span>
-                )}
                 <button
                   type="button"
                   onClick={handleAssist}
@@ -1014,11 +1021,11 @@ export function BattleArena({
                 type="button"
                 onClick={toggleAutoAssist}
                 aria-pressed={autoAssist}
-                className={`pointer-events-auto min-h-[40px] px-3 rounded-full border text-[11px] font-tactical font-extrabold uppercase tracking-[0.12em] cursor-pointer ${
+                className={`pointer-events-auto mb-3 min-h-[32px] px-2.5 rounded-full border text-[10px] font-tactical font-extrabold uppercase tracking-[0.1em] cursor-pointer ${
                   autoAssist ? 'bg-[#D9A441] border-[#F3CA6E] text-black' : 'bg-black/70 border-white/25 text-slate-300'
                 }`}
               >
-                Auto {autoAssist ? 'On' : 'Off'}
+                Auto{autoAssist ? ' ✓' : ''}
               </button>
             )}
           </div>
@@ -1240,6 +1247,24 @@ export function BattleArena({
                     className="w-full accent-sky-400 cursor-pointer h-1.5"
                   />
                 </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioFx.uiClick();
+                    toggleDamageNumbers();
+                  }}
+                  aria-pressed={damageNumbers}
+                  className="w-full pt-1 flex items-center justify-between text-[11px] text-[#EFECE6] cursor-pointer"
+                >
+                  <span>Damage Numbers</span>
+                  <span
+                    className={`px-2 py-0.5 font-tactical text-[10px] font-extrabold uppercase tracking-wider ${
+                      damageNumbers ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-slate-400'
+                    }`}
+                  >
+                    {damageNumbers ? 'On' : 'Off'}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
