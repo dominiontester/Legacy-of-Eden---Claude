@@ -138,7 +138,7 @@ export function BattleArena({
     shrineFlamesLit: 0,
     shrineTrialSec: 0,
     dashReadyPct: 100,
-    assistReadyPct: 100,
+    assistReadyPct: 0,
     assistActiveSec: 0,
     bonusCredits: 0,
     dashUnlocked: !isFirstStage1Run,

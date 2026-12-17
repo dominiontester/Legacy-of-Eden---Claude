@@ -792,7 +792,7 @@ export class RiftScene extends Phaser.Scene {
   }
 
   public triggerDash(aimX?: number, aimY?: number): void {
-    if (this.runEnded || !this.dashUnlocked || this.scene.isPaused()) return;
+    if (!this.player?.active || this.runEnded || !this.dashUnlocked || this.scene.isPaused()) return;
     if (this.dashCooldownLeftMs > 0 || this.dashTimeLeftMs > 0) return;
 
     this.dashCooldownLeftMs = DASH_COOLDOWN_MS;
@@ -814,7 +814,7 @@ export class RiftScene extends Phaser.Scene {
   }
 
   public triggerSquadAssist(): void {
-    if (this.runEnded || this.assistCutInFrozen || this.pendingAssistLaunch) return;
+    if (!this.player?.active || this.runEnded || this.assistCutInFrozen || this.pendingAssistLaunch) return;
     const fromTutorial = this.assistTutorialAwaitingTap;
     if (!this.assistUnlocked && !fromTutorial) return;
     if (this.scene.isPaused() && !fromTutorial) return;
