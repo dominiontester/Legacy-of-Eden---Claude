@@ -83,6 +83,17 @@ class AudioFxController {
     };
     window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
+
+    // Phones keep playing audio after the app is backgrounded unless we stop it
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        void this.ctx?.suspend();
+        for (const el of this.bgmElements.values()) el.pause();
+      } else {
+        void this.ctx?.resume();
+        this.syncHtmlBgmVolume();
+      }
+    });
   }
 
   private getTargetHtmlBgmVolume(): number {
@@ -338,6 +349,7 @@ class AudioFxController {
   }
 
   private getBusOutput(bus: AudioBus, allowWhenMuted = false): { ctx: AudioContext; out: AudioNode } | null {
+    if (typeof document !== 'undefined' && document.hidden) return null;
     if (typeof window === 'undefined') return null;
     if (!allowWhenMuted) {
       if (!this.enabled) return null;

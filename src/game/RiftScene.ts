@@ -4481,9 +4481,9 @@ export class RiftScene extends Phaser.Scene {
 
       // Jagged tectonic ground cracks visual
       const g = this.add.graphics().setDepth(8);
-      g.fillStyle(0x78350f, 0.28);
-      g.fillCircle(tx, ty, radius);
-      g.lineStyle(3.5, 0xfbbf24, 0.95);
+      g.fillStyle(0x1c0f06, 0.3);
+      g.fillCircle(tx, ty, radius * 0.7);
+      g.lineStyle(1.5, 0xfbbf24, 0.4);
       g.strokeCircle(tx, ty, radius);
       g.lineStyle(2.5, 0xd97706, 0.95);
       for (let ray = 0; ray < 7; ray++) {
@@ -4724,44 +4724,14 @@ export class RiftScene extends Phaser.Scene {
       const fade = Math.min(1, h.lifeMs / 550);
 
       if (h.kind === 'cinder') {
-        this.fxGraphics.fillStyle(0xf97316, 0.22 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius);
-        this.fxGraphics.lineStyle(2.5, 0xfb923c, 0.85 * fade);
-        this.fxGraphics.strokeCircle(h.x, h.y, h.radius);
-        this.fxGraphics.fillStyle(0xfef08a, 0.28 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius * (0.45 + Math.sin(h.spinAngle) * 0.08));
+        this.drawFirePatch(h.x, h.y, h.radius, fade, false);
       } else if (h.kind === 'magma') {
-        this.fxGraphics.fillStyle(0x7c2d12, 0.45 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius);
-        this.fxGraphics.fillStyle(0xf97316, 0.34 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius * 0.72);
-        this.fxGraphics.fillStyle(0xfef08a, 0.42 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius * (0.34 + Math.sin(h.spinAngle * 1.3) * 0.07));
-        this.fxGraphics.lineStyle(3.5, 0xfbbf24, 0.95 * fade);
-        this.fxGraphics.strokeCircle(h.x, h.y, h.radius);
+        this.drawFirePatch(h.x, h.y, h.radius, fade, true);
       } else if (h.kind === 'frost_tempest') {
-        this.fxGraphics.fillStyle(0x0ea5e9, 0.2 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius);
-        this.fxGraphics.lineStyle(3, 0x38bdf8, 0.9 * fade);
-        this.fxGraphics.beginPath();
-        this.fxGraphics.arc(h.x, h.y, h.radius * 0.82, h.spinAngle, h.spinAngle + 4.4, false);
-        this.fxGraphics.strokePath();
-        this.fxGraphics.lineStyle(2.5, 0x34d399, 0.9 * fade);
-        this.fxGraphics.beginPath();
-        this.fxGraphics.arc(h.x, h.y, h.radius * 0.5, -h.spinAngle * 1.4, -h.spinAngle * 1.4 + 4.1, false);
-        this.fxGraphics.strokePath();
+        this.drawVortex(h.x, h.y, h.radius, h.spinAngle, fade, 0x38bdf8, 0x34d399);
       } else {
         // inferno_cyclone
-        this.fxGraphics.fillStyle(0xea580c, 0.22 * fade);
-        this.fxGraphics.fillCircle(h.x, h.y, h.radius);
-        this.fxGraphics.lineStyle(3.2, 0xf97316, 0.95 * fade);
-        this.fxGraphics.beginPath();
-        this.fxGraphics.arc(h.x, h.y, h.radius * 0.85, h.spinAngle * 1.3, h.spinAngle * 1.3 + 4.6, false);
-        this.fxGraphics.strokePath();
-        this.fxGraphics.lineStyle(2.5, 0x34d399, 0.88 * fade);
-        this.fxGraphics.beginPath();
-        this.fxGraphics.arc(h.x, h.y, h.radius * 0.52, -h.spinAngle * 1.6, -h.spinAngle * 1.6 + 4.2, false);
-        this.fxGraphics.strokePath();
+        this.drawVortex(h.x, h.y, h.radius, h.spinAngle * 1.3, fade, 0xf97316, 0xfde047);
       }
 
       h.tickTimerMs -= dt;
@@ -5101,6 +5071,124 @@ export class RiftScene extends Phaser.Scene {
     }
   }
 
+  /** Flickering flame tongues over a scorched floor (Cinder Scorch / Magma Field). */
+  private drawFirePatch(x: number, y: number, radius: number, fade: number, molten: boolean): void {
+    const g = this.fxGraphics;
+    const t = this.elapsedMs * 0.001;
+
+    g.fillStyle(molten ? 0x431407 : 0x1c0a05, (molten ? 0.55 : 0.38) * fade);
+    g.fillCircle(x, y, radius * 0.92);
+    g.fillStyle(0xea580c, 0.16 * fade);
+    g.fillCircle(x, y, radius);
+
+    // Glowing floor cracks keep the damage area readable without a hard outline
+    g.lineStyle(molten ? 3 : 2, molten ? 0xfbbf24 : 0xf97316, 0.7 * fade);
+    for (let ray = 0; ray < 6; ray++) {
+      const ang = (Math.PI * 2 * ray) / 6 + 0.35;
+      const mx = x + Math.cos(ang + 0.22) * radius * 0.5;
+      const my = y + Math.sin(ang + 0.22) * radius * 0.5;
+      g.lineBetween(x, y, mx, my);
+      g.lineBetween(mx, my, x + Math.cos(ang) * radius * 0.94, y + Math.sin(ang) * radius * 0.94);
+    }
+
+    const count = molten ? 16 : 12;
+    for (let i = 0; i < count; i++) {
+      // Golden-angle spread fills the circle evenly and stays stable frame to frame
+      const ang = i * 2.39996;
+      const dist = radius * 0.86 * Math.sqrt((i + 0.5) / count);
+      const bx = x + Math.cos(ang) * dist;
+      const by = y + Math.sin(ang) * dist;
+      const flicker = 0.75 + 0.25 * Math.sin(t * 13 + i * 1.7);
+      const w = (5 + (i % 3) * 1.8) * (molten ? 1.2 : 1);
+      const height = w * 3.1 * flicker;
+      const sway = Math.sin(t * 7 + i) * w * 0.55;
+
+      g.fillStyle(0xdc2626, 0.62 * fade);
+      g.fillCircle(bx, by, w);
+      g.fillTriangle(bx - w, by, bx + w, by, bx + sway, by - height);
+      g.fillStyle(0xf97316, 0.8 * fade);
+      g.fillCircle(bx, by, w * 0.68);
+      g.fillTriangle(bx - w * 0.68, by, bx + w * 0.68, by, bx + sway * 0.7, by - height * 0.7);
+      g.fillStyle(0xfef08a, 0.9 * fade);
+      g.fillCircle(bx, by, w * 0.34);
+
+      // Rising ember
+      const rise = (t * 0.9 + i * 0.137) % 1;
+      g.fillStyle(0xfdba74, (1 - rise) * fade);
+      g.fillCircle(bx + sway, by - height - rise * 22, 1.6);
+    }
+  }
+
+  /** Tapering spiral arms (Frost Tempest / Inferno Cyclone). */
+  private drawVortex(
+    x: number,
+    y: number,
+    radius: number,
+    spin: number,
+    fade: number,
+    outer: number,
+    inner: number
+  ): void {
+    const g = this.fxGraphics;
+    g.fillStyle(outer, 0.1 * fade);
+    g.fillCircle(x, y, radius);
+
+    const arms = 4;
+    const steps = 11;
+    for (let arm = 0; arm < arms; arm++) {
+      const base = spin + (Math.PI * 2 * arm) / arms;
+      let px = x;
+      let py = y;
+      for (let step = 1; step <= steps; step++) {
+        const k = step / steps;
+        const ang = base + k * 2.6;
+        const nx = x + Math.cos(ang) * radius * k;
+        const ny = y + Math.sin(ang) * radius * k;
+        g.lineStyle(1 + Math.sin(k * Math.PI) * 9, arm % 2 ? inner : outer, (0.35 + 0.5 * (1 - k)) * fade);
+        g.lineBetween(px, py, nx, ny);
+        px = nx;
+        py = ny;
+      }
+      g.fillStyle(0xffffff, 0.85 * fade);
+      g.fillCircle(px, py, 2.2);
+    }
+    g.fillStyle(0xffffff, 0.45 * fade);
+    g.fillCircle(x, y, 7);
+  }
+
+  /** A real dagger silhouette flying tangentially with a short motion trail. */
+  private drawOrbitBlade(bx: number, by: number, orbit: number, radius: number, evolved: boolean): void {
+    const g = this.orbitGraphics;
+    const heading = orbit + Math.PI / 2;
+    const fx = Math.cos(heading);
+    const fy = Math.sin(heading);
+    const size = evolved ? 1.3 : 1;
+    // Local blade space: u along the blade, v across it
+    const px = (u: number, v: number) => bx + (fx * u - fy * v) * size;
+    const py = (u: number, v: number) => by + (fy * u + fx * v) * size;
+    const glow = evolved ? 0xf59e0b : 0x38bdf8;
+
+    for (let k = 3; k >= 1; k--) {
+      g.lineStyle(7 - k * 1.5, glow, 0.5 - k * 0.12);
+      g.beginPath();
+      g.arc(this.player.x, this.player.y, radius, orbit - k * 0.17, orbit - (k - 1) * 0.17, false);
+      g.strokePath();
+    }
+
+    g.fillStyle(glow, 0.3);
+    g.fillTriangle(px(20, 0), py(20, 0), px(-4, -8), py(-4, -8), px(-4, 8), py(-4, 8));
+    // Two-tone steel blade
+    g.fillStyle(0xffffff, 1);
+    g.fillTriangle(px(17, 0), py(17, 0), px(-3, -4.5), py(-3, -4.5), px(-3, 0), py(-3, 0));
+    g.fillStyle(evolved ? 0xfde68a : 0x94a3b8, 1);
+    g.fillTriangle(px(17, 0), py(17, 0), px(-3, 4.5), py(-3, 4.5), px(-3, 0), py(-3, 0));
+    // Crossguard and grip
+    g.lineStyle(3 * size, 0xfbbf24, 1);
+    g.lineBetween(px(-4, -7), py(-4, -7), px(-4, 7), py(-4, 7));
+    g.lineStyle(3.5 * size, 0x3f2a14, 1);
+    g.lineBetween(px(-5, 0), py(-5, 0), px(-12, 0), py(-12, 0));
+  }
+
   private updateOrbitingBlades(level: number, dt: number): void {
     const evolved = this.evolvedSkills.has('orbiting_blades');
     const count = evolved ? 5 : level >= 4 ? 4 : level >= 2 ? 3 : 2;
@@ -5117,10 +5205,7 @@ export class RiftScene extends Phaser.Scene {
       const bx = this.player.x + Math.cos(a) * radius;
       const by = this.player.y + Math.sin(a) * radius;
 
-      this.orbitGraphics.fillStyle(evolved ? 0xfbbf24 : 0xe2e8f0, 0.95);
-      this.orbitGraphics.fillCircle(bx, by, evolved ? 8 : 6.5);
-      this.orbitGraphics.lineStyle(2, evolved ? 0xf43f5e : 0x38bdf8, 0.9);
-      this.orbitGraphics.strokeCircle(bx, by, evolved ? 13 : 11);
+      this.drawOrbitBlade(bx, by, a, radius, evolved);
 
       for (const enemy of enemies) {
         if (!enemy.active) continue;
