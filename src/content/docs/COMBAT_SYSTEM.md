@@ -67,12 +67,12 @@
 
 ## 3. Stage 1-1 Scripted First-Run Flow & Assist Cut-In Rules
 Applies **only** when `stage.id === '1-1'` and Stage 1-1 has not been cleared yet (`isFirstStage1Run === true`):
-1. **Clean Start:** Both bottom-right action buttons (`DASH` and `ULT`/Assist) start hidden (0 buttons on screen).
-2. **Mid-Run Vanguard Red-Zone Tutorial (~38% Rift Closure):** A Vanguard Brute spawns and telegraphs a clear **red-zone slam circle** beneath the player. Mid-windup before impact, AURA pauses and unlocks **DASH** (`Space`/`Shift` or tap `DASH`) so the player learns to evade telegraphed red attacks.
+1. **Clean Start:** Dash is learned in the playable cold open (an unwinnable fight against the cloaked Sovereign). Stage 1-1 starts with no Assist button; it appears at ~86% rift closure.
+2. **Dash tutorial (cold open):** The first red strike freezes the game until the player double-taps to dash out of it. Stage 1-1 no longer teaches dash.
 3. **86% Rift Closure (Elite Surge Siege):** A 4-Elite pack + surrounding swarm corners the player.
 4. **Critical HP Rescue (~15–20% HP):** Death is prevented, game pauses, Isabella calls in (`"Hold steady, <PlayerName>—I will clear this breach! Watch my strike!"`), and the **`ULT`** badge pulses on her portrait button.
 5. **3-Stage Cinematic Assist Sequence:** Text-free angled anime slash banner (`1.10s` first showcase / `0.44s` repeat) → physical drop-in beside Hero → visible Fire Katana ultimate cleave → extended side-by-side field combat.
-6. **Replays & Stage 1-2+:** Both `DASH` and `Squad Assist` buttons are unlocked from second 0.
+6. **Replays & Stage 1-2+:** Dash and `Squad Assist` are available from second 0 (assist also has an Auto toggle).
 
 ---
 
