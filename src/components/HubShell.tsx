@@ -92,6 +92,7 @@ import {
 } from '../systems/saveSystem';
 import { audioFx } from '../systems/audioFx';
 import { ResilientImage } from './ResilientImage';
+import { PhoneScreen } from './PhoneScreen';
 import { SkillIcon } from './SkillIcon';
 import type {
   AssistSquadId,
@@ -3102,6 +3103,8 @@ export function HubShell({
       </main>
 
       {/* Anime-Style Squad Talk & Gift Visual Cut-In Modal */}
+      {activeTab === 'rifts' && <PhoneScreen save={save} onSaveChange={onSaveChange} />}
+
       {talkCutIn && (
         <div
           onClick={() => setTalkCutIn(null)}

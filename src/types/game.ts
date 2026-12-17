@@ -304,6 +304,8 @@ export interface PlayerSaveData {
   squadAwakened: boolean;
   activeAssistId: AssistSquadId;
   squadBonds: Record<string, SquadBondState>;
+  /** conversation id -> index of the reply the player picked */
+  phoneReplies?: Record<string, number>;
   giftInventory: Record<string, number>;
   seenGearIds: string[];
   seenCharacterIds: string[];

@@ -273,6 +273,25 @@ export function getAssistActiveDurationMs(bondLevel: number): number {
   return Math.min(13500, 9500 + Math.max(0, bondLevel - 1) * 200);
 }
 
+/** Records a phone reply once and grants its bond points. */
+export function answerPhoneMessage(
+  save: PlayerSaveData,
+  convId: string,
+  charId: string,
+  replyIndex: number,
+  bond: number
+): PlayerSaveData {
+  const state = save.squadBonds[charId];
+  if (!state || save.phoneReplies?.[convId] !== undefined) return save;
+  const next: PlayerSaveData = {
+    ...save,
+    phoneReplies: { ...save.phoneReplies, [convId]: replyIndex },
+    squadBonds: { ...save.squadBonds, [charId]: applyBondPoints(state, bond).next },
+  };
+  persistSaveData(next);
+  return next;
+}
+
 function applyBondPoints(
   state: SquadBondState,
   pointsToAdd: number

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "isa_01",
+    "charId": "isabella_brooks",
+    "afterStage": null,
+    "messages": [
+      "It is Brooks. Yes, I have your number. Commander privileges.",
+      "You did not flinch out there today. Most people do.",
+      "So tell me. Were you scared?"
+    ],
+    "replies": [
+      {
+        "text": "Terrified. I just did not have time to show it.",
+        "answer": "Good. Honest people live longer in my unit. Get some sleep, Walker.",
+        "bond": 6
+      },
+      {
+        "text": "No.",
+        "answer": "Liar. A calm one, though. I will take it.",
+        "bond": 3
+      },
+      {
+        "text": "Ask me after the next one.",
+        "answer": "Deal. I will hold you to that.",
+        "bond": 2
+      }
+    ]
+  },
+  {
+    "id": "isa_02",
+    "charId": "isabella_brooks",
+    "afterStage": "1-2",
+    "messages": [
+      "Paperwork question. Emergency contact.",
+      "You left it blank."
+    ],
+    "replies": [
+      {
+        "text": "There is nobody to put there.",
+        "answer": "...Then put me. Only until you find someone better. Do not argue.",
+        "bond": 6
+      },
+      {
+        "text": "Does it matter?",
+        "answer": "It does to me. I am the one who makes the call.",
+        "bond": 3
+      },
+      {
+        "text": "I do not plan on needing it.",
+        "answer": "Nobody plans on it. Fill it in.",
+        "bond": 2
+      }
+    ]
+  },
+  {
+    "id": "isa_03",
+    "charId": "isabella_brooks",
+    "afterStage": "1-4",
+    "messages": [
+      "I am on the roof. Cannot sleep.",
+      "The city looks normal from up here. That is the worst part."
+    ],
+    "replies": [
+      {
+        "text": "Want company?",
+        "answer": "Bring coffee. Black. If you say anything soft, I will push you off.",
+        "bond": 6
+      },
+      {
+        "text": "You should rest, Commander.",
+        "answer": "Commander. At 2 AM. You are hopeless.",
+        "bond": 2
+      },
+      {
+        "text": "What keeps you up?",
+        "answer": "The ones I signed out who did not sign back in. ...Another time.",
+        "bond": 3
+      }
+    ]
+  },
+  {
+    "id": "isa_04",
+    "charId": "isabella_brooks",
+    "afterStage": "1-5",
+    "messages": [
+      "I pulled your file.",
+      "Walker. Your father was Head of Security at Genesis, was he not?"
+    ],
+    "replies": [
+      {
+        "text": "Did you know him?",
+        "answer": "I met him once. The week he vanished. He asked if my unit could be trusted.",
+        "bond": 6
+      },
+      {
+        "text": "Why are you digging into me?",
+        "answer": "Because I guard your back. I like to know whose it is.",
+        "bond": 3
+      },
+      {
+        "text": "I would rather not talk about him.",
+        "answer": "Understood. The door stays open.",
+        "bond": 2
+      }
+    ]
+  },
+  {
+    "id": "isa_05",
+    "charId": "isabella_brooks",
+    "afterStage": "1-7",
+    "messages": [
+      "Off duty tonight. Proof, since you will not believe me.",
+      "Your turn. Say something that is not about work."
+    ],
+    "replies": [
+      {
+        "text": "You look like you finally slept.",
+        "answer": "Smooth, Walker. ...Thank you.",
+        "bond": 6
+      },
+      {
+        "text": "I am thinking about dinner.",
+        "answer": "Then think about two plates. You are buying.",
+        "bond": 6
+      },
+      {
+        "text": "The Rift readings were odd today.",
+        "answer": "I said NOT about work. Try again tomorrow.",
+        "bond": 2
+      }
+    ],
+    "photoId": "char_isabella_casual"
+  },
+  {
+    "id": "elena_01",
+    "charId": "elena_voss",
+    "afterStage": "1-10",
+    "messages": [
+      "This glass speaks. Isabella says you will read it.",
+      "The thing that held my mind is gone. I remember your light.",
+      "Why did you spare me?"
+    ],
+    "replies": [
+      {
+        "text": "You were not the one I was fighting.",
+        "answer": "...No. I was not. Thank you for seeing that.",
+        "bond": 6
+      },
+      {
+        "text": "I need what you know about Eden.",
+        "answer": "A fair trade. Honest, at least. You will have it.",
+        "bond": 3
+      },
+      {
+        "text": "I did not know if it would work.",
+        "answer": "Then you risked yourself on a hope. That is very foolish. Thank you.",
+        "bond": 6
+      }
+    ]
+  },
+  {
+    "id": "elena_02",
+    "charId": "elena_voss",
+    "afterStage": "1-10",
+    "messages": [
+      "Your light. The others did not see it.",
+      "Do you wish it to remain so?"
+    ],
+    "replies": [
+      {
+        "text": "Yes. Nobody can know.",
+        "answer": "Then it is my oath. A knight keeps one.",
+        "bond": 6
+      },
+      {
+        "text": "For now.",
+        "answer": "For now, then. Tell me when that changes.",
+        "bond": 3
+      },
+      {
+        "text": "Can you tell me what it is?",
+        "answer": "I have a guess. I will not speak it until I am certain.",
+        "bond": 2
+      }
+    ]
+  },
+  {
+    "id": "elena_03",
+    "charId": "elena_voss",
+    "afterStage": "1-10",
+    "messages": [
+      "Isabella gave me clothing of your world. She insists I show someone.",
+      "Is this... proper here?"
+    ],
+    "replies": [
+      {
+        "text": "It suits you.",
+        "answer": "Oh. I see. I will... keep it, then.",
+        "bond": 6
+      },
+      {
+        "text": "Very proper. You will blend in.",
+        "answer": "Blending in. Yes. That was surely the goal.",
+        "bond": 3
+      },
+      {
+        "text": "Ask Isabella, not me.",
+        "answer": "I did. She laughed for a long while.",
+        "bond": 2
+      }
+    ],
+    "photoId": "char_elena_casual"
+  }
+]
