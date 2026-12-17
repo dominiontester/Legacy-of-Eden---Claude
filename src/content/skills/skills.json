@@ -26,7 +26,7 @@
     "levelDescriptions": [
       "Sets the ground ablaze; enemies keep burning after they leave.",
       "Ignites 2 cinder zones with wider burn radius and hotter ticks.",
-      "Max Fire mastery: blazing dual infernos. Fuses with Earth or Wind at Max Lv."
+      "Max Fire mastery: blazing dual infernos. Fuses with Earth, Wind or Water."
     ]
   },
   {
@@ -40,7 +40,7 @@
     "levelDescriptions": [
       "Stone spikes erupt under a nearby pack, stunning and crushing foes.",
       "Wider tectonic quake radius and +35% fracture damage.",
-      "Max Earth mastery: twin tremors. Fuses with Fire or Water at Max Lv."
+      "Max Earth mastery: twin tremors. Fuses with Fire, Water or Wind."
     ]
   },
   {
@@ -54,7 +54,7 @@
     "levelDescriptions": [
       "Launches a cresting wave that pushes foes back and slows them.",
       "Fires twin opposing water surges with stronger chill duration.",
-      "Max Water mastery: crushing triple wave. Fuses with Wind or Earth at Max Lv."
+      "Max Water mastery: crushing triple wave. Fuses with Wind, Earth, Fire or Lightning."
     ]
   },
   {
@@ -68,7 +68,7 @@
     "levelDescriptions": [
       "Releases a whirlwind that pulls nearby foes into its core.",
       "Adds a second, wider whirlwind.",
-      "Max Wind mastery: 3 roaring whirlwinds. Fuses with Water or Fire at Max Lv."
+      "Max Wind mastery: 3 roaring whirlwinds. Fuses with Water, Fire or Earth."
     ]
   },
   {

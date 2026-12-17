@@ -126,7 +126,7 @@ const ELEMENT_TEXT_COLOR: Record<ElementType, string> = {
 };
 
 interface ActiveHazardZone {
-  kind: 'cinder' | 'magma' | 'frost_tempest' | 'inferno_cyclone';
+  kind: 'cinder' | 'magma' | 'frost_tempest' | 'inferno_cyclone' | 'steam' | 'sandstorm';
   x: number;
   y: number;
   vx: number;
@@ -331,6 +331,9 @@ export class RiftScene extends Phaser.Scene {
   private tidalTimerMs = 0;
   private galeTimerMs = 0;
   private magmaTimerMs = 0;
+  private steamTimerMs = 0;
+  private thunderTimerMs = 0;
+  private sandTimerMs = 0;
   private frostTempestTimerMs = 0;
   private infernoCycloneTimerMs = 0;
   private quakeTsunamiTimerMs = 0;
@@ -514,6 +517,9 @@ export class RiftScene extends Phaser.Scene {
     this.tidalTimerMs = 0;
     this.galeTimerMs = 0;
     this.magmaTimerMs = 0;
+    this.steamTimerMs = 0;
+    this.thunderTimerMs = 0;
+    this.sandTimerMs = 0;
     this.frostTempestTimerMs = 0;
     this.infernoCycloneTimerMs = 0;
     this.quakeTsunamiTimerMs = 0;
@@ -4430,7 +4436,28 @@ export class RiftScene extends Phaser.Scene {
       }
     }
 
-    // 4 Cross-Element Max-Level Fusions (Auto-Active Once Both Paired Elements Reach Lv.3)
+    // Cross-element fusions (auto-active once both paired elements reach Lv.3)
+    if (this.fusedSkills.has('steam_burst')) {
+      this.steamTimerMs += dt;
+      if (this.steamTimerMs >= 4200 * cdMult) {
+        this.steamTimerMs = 0;
+        this.castAuraStormFusion('steam');
+      }
+    }
+    if (this.fusedSkills.has('sandstorm')) {
+      this.sandTimerMs += dt;
+      if (this.sandTimerMs >= 6000 * cdMult) {
+        this.sandTimerMs = 0;
+        this.castAuraStormFusion('sandstorm');
+      }
+    }
+    if (this.fusedSkills.has('thunderstorm')) {
+      this.thunderTimerMs += dt;
+      if (this.thunderTimerMs >= 3600 * cdMult) {
+        this.thunderTimerMs = 0;
+        this.castThunderstormFusion();
+      }
+    }
     if (this.fusedSkills.has('magma_field')) {
       this.magmaTimerMs += dt;
       if (this.magmaTimerMs >= 3200 * cdMult) {
@@ -4599,6 +4626,46 @@ export class RiftScene extends Phaser.Scene {
     audioFx.daggerThrow();
   }
 
+  /** Steam Burst and Sandstorm: a storm that travels with the hero. */
+  private castAuraStormFusion(kind: 'steam' | 'sandstorm'): void {
+    const steam = kind === 'steam';
+    const lifeMs = steam ? 2200 : 3500;
+    this.activeHazards.push({
+      kind,
+      x: this.player.x,
+      y: this.player.y,
+      vx: 0,
+      vy: 0,
+      radius: steam ? 125 : 155,
+      lifeMs,
+      maxLifeMs: lifeMs,
+      tickTimerMs: 0,
+      tickIntervalMs: steam ? 400 : 500,
+      damage: this.getEffectiveAttack() * (steam ? 0.85 : 0.65),
+      elementA: steam ? 'Fire' : 'Earth',
+      elementB: steam ? 'Water' : 'Wind',
+      isFusion: true,
+      spinAngle: 0,
+    });
+    audioFx.fusionBurst();
+  }
+
+  private castThunderstormFusion(): void {
+    const targets = (this.enemies.getChildren() as Phaser.Physics.Arcade.Sprite[])
+      .filter((e) => e.active && Phaser.Math.Distance.Between(this.player.x, this.player.y, e.x, e.y) <= 380)
+      .slice(0, 6);
+    if (targets.length === 0) return;
+    const g = this.add.graphics().setDepth(12).setBlendMode(Phaser.BlendModes.ADD);
+    for (const enemy of targets) {
+      this.drawLightningBolt(g, enemy.x + Phaser.Math.Between(-40, 40), enemy.y - 260, enemy.x, enemy.y, 0x60a5fa, 1.2);
+      if (!enemy.getData('isBoss')) enemy.setData('stunUntilMs', this.elapsedMs + 500);
+      this.damageEnemy(enemy, this.getEffectiveAttack() * 2.3, 'Wind', true, 'thunderstorm');
+    }
+    this.tweens.add({ targets: g, alpha: 0, delay: 120, duration: 220, onComplete: () => g.destroy() });
+    audioFx.fusionBurst();
+    this.triggerMicroShake(130, 0.006);
+  }
+
   private castMagmaFieldFusion(): void {
     const pos = this.pickClusterTargetPos(280);
     this.activeHazards.push({
@@ -4618,6 +4685,7 @@ export class RiftScene extends Phaser.Scene {
       isFusion: true,
       spinAngle: 0,
     });
+    this.spawnRockSpikes(pos.x, pos.y, 105);
     this.spawnAdditiveBurstVfx(pos.x, pos.y, 2, 265, 520);
     audioFx.fusionBurst();
     this.triggerMicroShake(130, 0.0055);
@@ -4681,8 +4749,12 @@ export class RiftScene extends Phaser.Scene {
     const radius = 245;
     const dmg = this.getEffectiveAttack() * 3.1;
 
-    const ring = this.add.circle(px, py, 24, 0x0ea5e9, 0.24).setDepth(9);
-    ring.setStrokeStyle(5, 0xfbbf24, 0.96);
+    const ring = this.add.circle(px, py, 24, 0x78350f, 0.4).setDepth(9);
+    ring.setStrokeStyle(8, 0xa16207, 0.96);
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI * 2 * i) / 6;
+      this.spawnRockSpikes(px + Math.cos(a) * 140, py + Math.sin(a) * 140, 46);
+    }
     this.tweens.add({
       targets: ring,
       radius,
@@ -4730,6 +4802,10 @@ export class RiftScene extends Phaser.Scene {
         this.activeHazards.splice(i, 1);
         continue;
       }
+      if (h.kind === 'steam' || h.kind === 'sandstorm') {
+        h.x = this.player.x;
+        h.y = this.player.y;
+      }
       h.x += h.vx * dtSec;
       h.y += h.vy * dtSec;
       h.spinAngle += dt * 0.009;
@@ -4740,10 +4816,11 @@ export class RiftScene extends Phaser.Scene {
       } else if (h.kind === 'magma') {
         this.drawFirePatch(h.x, h.y, h.radius, fade, true);
       } else if (h.kind === 'frost_tempest') {
-        this.drawVortex(h.x, h.y, h.radius, h.spinAngle, fade, 0x38bdf8, 0x34d399);
+        this.drawTornado(h.x, h.y, h.radius * 0.7, h.spinAngle, fade, 0xbae6fd, 0xffffff, 0x38bdf8);
+      } else if (h.kind === 'inferno_cyclone') {
+        this.drawTornado(h.x, h.y, h.radius * 0.7, h.spinAngle * 1.3, fade, 0xf97316, 0xfde047, 0xef4444);
       } else {
-        // inferno_cyclone
-        this.drawVortex(h.x, h.y, h.radius, h.spinAngle * 1.3, fade, 0xf97316, 0xfde047);
+        this.drawStormCloud(h.x, h.y, h.radius, h.spinAngle, fade, h.kind === 'steam');
       }
 
       h.tickTimerMs -= dt;
@@ -4756,7 +4833,24 @@ export class RiftScene extends Phaser.Scene {
             const eType = (enemy.getData('enemyType') as string) || 'crawler';
             const weakEl = ENEMY_WEAKNESS_MAP[eType];
             const el = h.elementB && weakEl === h.elementB ? h.elementB : h.elementA;
+            if (h.kind === 'inferno_cyclone') {
+              enemy.setData('burnUntilMs', this.elapsedMs + 2000);
+              enemy.setData('burnDmg', h.damage * 0.3);
+              if (!enemy.getData('isBoss') && dist > 16) {
+                enemy.x += ((h.x - enemy.x) / dist) * 16;
+                enemy.y += ((h.y - enemy.y) / dist) * 16;
+              }
+            }
+            if (h.kind === 'sandstorm') {
+              enemy.setData('chillUntilMs', Math.max((enemy.getData('chillUntilMs') as number) || 0, this.elapsedMs + 900));
+            }
+            if (h.kind === 'steam' && !enemy.getData('isBoss') && dist > 1) {
+              enemy.setData('stunUntilMs', Math.max((enemy.getData('stunUntilMs') as number) || 0, this.elapsedMs + 220));
+              enemy.x += ((enemy.x - h.x) / dist) * 14;
+              enemy.y += ((enemy.y - h.y) / dist) * 14;
+            }
             if (h.kind === 'frost_tempest') {
+              if (!enemy.getData('isBoss')) enemy.setData('stunUntilMs', this.elapsedMs + 150);
               enemy.setData('chillUntilMs', Math.max((enemy.getData('chillUntilMs') as number) || 0, this.elapsedMs + 2400));
               if (!enemy.getData('isBoss') && dist > 16) {
                 enemy.x += ((h.x - enemy.x) / dist) * 18;
@@ -4764,7 +4858,7 @@ export class RiftScene extends Phaser.Scene {
               }
             }
             const hazardSrc =
-              h.kind === 'cinder' ? 'ember_zone' : h.kind === 'magma' ? 'magma_field' : h.kind;
+              h.kind === 'cinder' ? 'ember_zone' : h.kind === 'magma' ? 'magma_field' : h.kind === 'steam' ? 'steam_burst' : h.kind;
             if (h.kind === 'cinder' || h.kind === 'magma') {
               enemy.setData('burnUntilMs', this.elapsedMs + 2000);
               enemy.setData('burnDmg', h.damage * 0.3);
@@ -5117,41 +5211,25 @@ export class RiftScene extends Phaser.Scene {
     }
   }
 
-  /** Tapering spiral arms (Frost Tempest / Inferno Cyclone). */
-  private drawVortex(
-    x: number,
-    y: number,
-    radius: number,
-    spin: number,
-    fade: number,
-    outer: number,
-    inner: number
-  ): void {
+  /** Drifting puffs (Steam Burst) or flying grit (Sandstorm) circling the hero. */
+  private drawStormCloud(x: number, y: number, radius: number, spin: number, fade: number, steam: boolean): void {
     const g = this.fxGraphics;
-    g.fillStyle(outer, 0.1 * fade);
-    g.fillCircle(x, y, radius);
-
-    const arms = 4;
-    const steps = 11;
-    for (let arm = 0; arm < arms; arm++) {
-      const base = spin + (Math.PI * 2 * arm) / arms;
-      let px = x;
-      let py = y;
-      for (let step = 1; step <= steps; step++) {
-        const k = step / steps;
-        const ang = base + k * 2.6;
-        const nx = x + Math.cos(ang) * radius * k;
-        const ny = y + Math.sin(ang) * radius * k;
-        g.lineStyle(1 + Math.sin(k * Math.PI) * 9, arm % 2 ? inner : outer, (0.35 + 0.5 * (1 - k)) * fade);
-        g.lineBetween(px, py, nx, ny);
-        px = nx;
-        py = ny;
+    g.lineStyle(3, steam ? 0xf1f5f9 : 0xd6a756, 0.5 * fade);
+    g.strokeCircle(x, y, radius);
+    const count = steam ? 16 : 46;
+    for (let i = 0; i < count; i++) {
+      const a = spin * (steam ? 0.5 : 1.6) + i * 2.4;
+      const r = radius * (0.35 + ((i * 37) % 65) / 100);
+      const px = x + Math.cos(a) * r;
+      const py = y + Math.sin(a) * r;
+      if (steam) {
+        g.fillStyle(0xf8fafc, 0.22 * fade);
+        g.fillCircle(px, py, 14 + ((i * 7) % 12));
+      } else {
+        g.lineStyle(3, i % 3 ? 0xd6a756 : 0x92400e, 0.85 * fade);
+        g.lineBetween(px, py, px - Math.sin(a) * 14, py + Math.cos(a) * 14);
       }
-      g.fillStyle(0xffffff, 0.85 * fade);
-      g.fillCircle(px, py, 2.2);
     }
-    g.fillStyle(0xffffff, 0.45 * fade);
-    g.fillCircle(x, y, 7);
   }
 
   /** A real dagger silhouette flying tangentially with a short motion trail. */
@@ -5186,6 +5264,7 @@ export class RiftScene extends Phaser.Scene {
     g.lineStyle(3.5 * size, 0x3f2a14, 1);
     g.lineBetween(px(-5, 0), py(-5, 0), px(-12, 0), py(-12, 0));
   }
+
 
   /** A cresting wave: filled water body, bright foam lip and spray. */
   private drawWaterWave(x: number, y: number, angle: number, width: number, fade: number): void {
@@ -5234,7 +5313,16 @@ export class RiftScene extends Phaser.Scene {
   }
 
   /** Stacked swirling rings that widen upward, like a small tornado. */
-  private drawTornado(x: number, y: number, radius: number, spin: number, fade: number): void {
+  private drawTornado(
+    x: number,
+    y: number,
+    radius: number,
+    spin: number,
+    fade: number,
+    mist = 0xa7f3d0,
+    bright = 0xecfdf5,
+    edge = 0x6ee7b7
+  ): void {
     const g = this.fxGraphics;
     g.fillStyle(0x0f172a, 0.3 * fade);
     g.fillEllipse(x, y + 4, radius * 1.3, radius * 0.45);
@@ -5245,11 +5333,11 @@ export class RiftScene extends Phaser.Scene {
       const w = radius * (0.35 + k * 1.35);
       const cx = x + Math.sin(spin * 1.4 + i * 0.8) * 7 * k;
       const cy = y - k * radius * 1.5;
-      g.fillStyle(0xa7f3d0, 0.1 * fade);
+      g.fillStyle(mist, 0.14 * fade);
       g.fillEllipse(cx, cy, w, w * 0.34);
       for (let arc = 0; arc < 2; arc++) {
         const start = spin * 2.2 + i * 0.9 + arc * Math.PI;
-        g.lineStyle(2.5 + k * 2, arc ? 0xecfdf5 : 0x6ee7b7, 0.85 * fade);
+        g.lineStyle(2.5 + k * 2, arc ? bright : edge, 0.85 * fade);
         g.beginPath();
         for (let step = 0; step <= 8; step++) {
           const a = start + (step / 8) * 2.1;
