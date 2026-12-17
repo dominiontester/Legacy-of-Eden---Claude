@@ -103,7 +103,6 @@ export function BattleArena({
     id: AssistSquadId;
     dramatic: boolean;
   } | null>(null);
-  const [dashTutorialPrompt, setDashTutorialPrompt] = useState(false);
   const [autoAssist, setAutoAssist] = useState(() => {
     try {
       return window.localStorage.getItem('loe_auto_assist') === '1';
@@ -277,9 +276,6 @@ export function BattleArena({
           isFirstShowcase ? 1100 : 440
         );
       },
-      onDashTutorialPrompt: () => {
-        setDashTutorialPrompt(true);
-      },
       onAssistTutorialPrompt: () => {
         setAssistTutorialPrompt(true);
       },
@@ -373,7 +369,6 @@ export function BattleArena({
     if (
       upgradeChoices ||
       summary ||
-      dashTutorialPrompt ||
       assistTutorialPrompt ||
       awakePromptBossName ||
       awakeBursting ||
@@ -410,20 +405,12 @@ export function BattleArena({
     audioFx.uiClick();
     setSummary(null);
     setUpgradeChoices(null);
-    setDashTutorialPrompt(false);
     setAssistTutorialPrompt(false);
     setAssistCutIn(null);
     setEvolvedToast(null);
     setBannerAlert(null);
     setPaused(false);
     setRunKey((k) => k + 1);
-  };
-
-  const handleDash = () => {
-    if (dashTutorialPrompt) {
-      setDashTutorialPrompt(false);
-    }
-    sceneRef.current?.triggerDash();
   };
 
   const handleAssist = () => {
@@ -467,19 +454,6 @@ export function BattleArena({
     });
   };
 
-  // Double-tap on the frozen dash tutorial; the hero sits at the centre of the view
-  const lastTutorialTap = useRef(0);
-  const handleTutorialTap = (e: React.PointerEvent<HTMLDivElement>) => {
-    const now = e.timeStamp;
-    if (now - lastTutorialTap.current > 350) {
-      lastTutorialTap.current = now;
-      return;
-    }
-    const box = e.currentTarget.getBoundingClientRect();
-    setDashTutorialPrompt(false);
-    sceneRef.current?.triggerDash(e.clientX - box.left - box.width / 2, e.clientY - box.top - box.height / 2);
-  };
-
   const handleTriggerAwake = () => {
     if (!awakePromptBossName) return;
     awakeTriggeredRef.current = true;
@@ -498,12 +472,6 @@ export function BattleArena({
         setAwakePromptBossName(null);
         setAwakeBursting(true);
         sceneRef.current?.triggerAwakeCommand();
-        return;
-      }
-      if (dashTutorialPrompt && (e.code === 'Space' || e.key === 'Shift')) {
-        e.preventDefault();
-        setDashTutorialPrompt(false);
-        sceneRef.current?.triggerDash();
         return;
       }
       if (assistTutorialPrompt && (e.code === 'KeyE' || e.key === 'e' || e.key === 'E')) {
@@ -528,7 +496,6 @@ export function BattleArena({
       if (
         (e.code === 'Escape' || e.code === 'KeyP') &&
         !summary &&
-        !dashTutorialPrompt &&
         !assistTutorialPrompt &&
         !awakePromptBossName &&
         !awakeBursting
@@ -551,7 +518,6 @@ export function BattleArena({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
-    dashTutorialPrompt,
     assistTutorialPrompt,
     awakePromptBossName,
     awakeBursting,
@@ -562,7 +528,6 @@ export function BattleArena({
 
   const hpPct = Math.max(0, Math.min(100, Math.round((hud.hp / Math.max(1, hud.maxHp)) * 100)));
   const xpPct = Math.max(0, Math.min(100, Math.round((hud.xp / Math.max(1, hud.xpToNext)) * 100)));
-  const dashReady = hud.dashReadyPct >= 100 || dashTutorialPrompt;
   const assistOnField = hud.assistActiveSec > 0;
   const assistReady = (!assistOnField && hud.assistReadyPct >= 100) || assistTutorialPrompt;
 
@@ -897,21 +862,6 @@ export function BattleArena({
           </div>
         )}
 
-        {/* Stage 1-1 Mid-Run Red-Zone Evasive Dash Tutorial Prompt */}
-        {dashTutorialPrompt && (
-          <div onPointerDown={handleTutorialTap} className="absolute inset-0 touch-none z-25 bg-black/45 flex flex-col items-end justify-end pb-24 px-4">
-            <div className="cut-panel max-w-[295px] p-3.5 border-sky-400/70 space-y-1">
-              <div className="font-tactical font-extrabold text-[11px] text-sky-300 uppercase tracking-[0.16em]">
-                AURA · Danger Zone Detected
-              </div>
-              <p className="text-xs text-[#F4EDE2] leading-snug">
-                Heavy strike incoming inside the red zone. <span className="text-sky-300 font-bold">Double-tap</span> where you want
-                to dash (or press <span className="font-mono text-sky-200">Space</span>).
-              </p>
-            </div>
-          </div>
-        )}
-
         {/* Stage 1-1 First-Time Assist Tutorial Prompt */}
         {assistTutorialPrompt && (
           <div className="pointer-events-none absolute inset-0 z-25 bg-black/45 flex flex-col items-end justify-end pb-24 px-4">
@@ -1105,7 +1055,7 @@ export function BattleArena({
         )}
 
         {/* Pause Modal */}
-        {paused && !upgradeChoices && !summary && !dashTutorialPrompt && !assistTutorialPrompt && (
+        {paused && !upgradeChoices && !summary && !assistTutorialPrompt && (
           <div className="absolute inset-0 z-30 bg-black/82 backdrop-blur-sm flex items-center justify-center p-4">
             <div className="cut-panel w-full p-5 space-y-4">
               <div className="text-center space-y-1">

@@ -80,7 +80,6 @@ export interface ArenaBridge {
   onHudUpdate: (snapshot: HudSnapshot) => void;
   onLevelUpChoices: (choices: Array<{ skill: SkillDefinition; nextLevel: number }>) => void;
   onAssistActivated: (assistId: AssistSquadId, fromTutorial?: boolean) => void;
-  onDashTutorialPrompt: () => void;
   onAssistTutorialPrompt: () => void;
   onWeaponEvolved: (evolutionName: string) => void;
   onAwakePrompt?: (bossName: string) => void;
@@ -251,9 +250,6 @@ export class RiftScene extends Phaser.Scene {
 
   // Dash & 3-Stage Sequenced Tag-In Assist Companion state
   private dashUnlocked = true;
-  private dashTutorialTriggered = false;
-  private dashTutorialVanguardSpawned = false;
-  private dashTutorialAwaitingTap = false;
   private lastTapAtMs = -1000;
   private lastTapX = 0;
   private lastTapY = 0;
@@ -482,14 +478,10 @@ export class RiftScene extends Phaser.Scene {
     this.midEliteSlamTimerMs = 2600;
     this.lastShakeAtMs = 0;
     this.heroAttackAnimUntilMs = 0;
-    const firstStage1 = Boolean(this.bridge.isFirstStage1Run);
-    this.dashUnlocked = !firstStage1;
-    this.dashTutorialTriggered = false;
-    this.dashTutorialVanguardSpawned = false;
-    this.dashTutorialAwaitingTap = false;
+    this.dashUnlocked = true;
     this.dashCooldownLeftMs = 0;
     this.dashTimeLeftMs = 0;
-    this.assistUnlocked = !firstStage1;
+    this.assistUnlocked = !this.bridge.isFirstStage1Run;
     this.assistCooldownTotalMs = Math.max(15000, this.bridge.assistCooldownMs || 36000);
     this.assistCooldownLeftMs = 0;
     this.assistActiveLeftMs = 0;
@@ -695,10 +687,8 @@ export class RiftScene extends Phaser.Scene {
       }
 
       if ((code === 'Space' || code === 'ShiftLeft' || code === 'ShiftRight') && !e.repeat) {
-        if (!this.dashTutorialAwaitingTap) {
-          e.preventDefault();
-          this.triggerDash();
-        }
+        e.preventDefault();
+        this.triggerDash();
       } else if ((code === 'KeyE' || key === 'e') && !e.repeat) {
         if (!this.assistTutorialAwaitingTap) {
           this.triggerSquadAssist();
@@ -802,24 +792,13 @@ export class RiftScene extends Phaser.Scene {
   }
 
   public triggerDash(aimX?: number, aimY?: number): void {
-    if (this.runEnded) return;
-    const fromTutorial = this.dashTutorialAwaitingTap;
-    if (!this.dashUnlocked && !fromTutorial) return;
-    if (this.scene.isPaused() && !fromTutorial) return;
-    if (!fromTutorial && (this.dashCooldownLeftMs > 0 || this.dashTimeLeftMs > 0)) return;
-
-    if (fromTutorial) {
-      this.dashTutorialAwaitingTap = false;
-      this.dashUnlocked = true;
-      this.dashCooldownLeftMs = 0;
-      this.dashTimeLeftMs = 0;
-      this.scene.resume();
-    }
+    if (this.runEnded || !this.dashUnlocked || this.scene.isPaused()) return;
+    if (this.dashCooldownLeftMs > 0 || this.dashTimeLeftMs > 0) return;
 
     this.dashCooldownLeftMs = DASH_COOLDOWN_MS;
     this.dashTimeLeftMs = DASH_DURATION_MS;
     this.dashGhostTimerMs = 0;
-    this.playerInvulnMs = Math.max(this.playerInvulnMs, DASH_DURATION_MS + (fromTutorial ? 220 : 90));
+    this.playerInvulnMs = Math.max(this.playerInvulnMs, DASH_DURATION_MS + 90);
 
     if (aimX !== undefined && aimY !== undefined && Math.hypot(aimX, aimY) > 12) {
       this.facingX = aimX;
@@ -2165,25 +2144,6 @@ export class RiftScene extends Phaser.Scene {
 
     const elapsedSec = this.elapsedMs / 1000;
     const durationSec = this.bridge.stage.durationSec;
-
-    // Stage 1-1 Mid-Run Vanguard Red-Zone Dash Tutorial (~34% Rift Closure or 28s):
-    // Spawns a heavy Vanguard Brute that telegraphs a clear red circle under the player, then AURA unlocks DASH!
-    if (
-      this.bridge.isFirstStage1Run &&
-      !this.dashTutorialVanguardSpawned &&
-      !this.dashTutorialTriggered &&
-      (this.riftClosurePct >= 34 || elapsedSec >= 28)
-    ) {
-      this.dashTutorialVanguardSpawned = true;
-      this.spawnEnemy('brute', 1.15, 0.95, false, null, false);
-      audioFx.bossAlert();
-      this.castRedZoneSlam(this.player.x, this.player.y, 108, 22, 1180);
-      this.time.delayedCall(420, () => {
-        if (!this.runEnded && !this.dashTutorialTriggered && this.bridge.isFirstStage1Run) {
-          this.triggerDashTutorialMoment();
-        }
-      });
-    }
 
     // Mid-Stage Vanguard Elite + AURA Supply Pod on Stages 1-2+ (~48% Rift Closure)
     if (
@@ -3733,18 +3693,6 @@ export class RiftScene extends Phaser.Scene {
     });
   }
 
-  private triggerDashTutorialMoment(): void {
-    if (this.dashTutorialTriggered || this.runEnded) return;
-    this.dashTutorialTriggered = true;
-    this.dashUnlocked = true;
-    this.dashTutorialAwaitingTap = true;
-    this.dashCooldownLeftMs = 0;
-    this.clearPressedKeys();
-    this.emitHud();
-    this.scene.pause();
-    this.bridge.onDashTutorialPrompt();
-  }
-
   private applyDamageToPlayer(dmg: number): void {
     if (this.runEnded || this.playerInvulnMs > 0) return;
     if (this.devGodMode) {
@@ -3776,8 +3724,8 @@ export class RiftScene extends Phaser.Scene {
       return;
     }
 
-    // Safety floor before mid-run Dash tutorial in Stage 1-1 so player never dies to early mobs
-    const earlyTutorialShield = this.bridge.isFirstStage1Run && !this.dashTutorialTriggered;
+    // Early safety floor on the first Stage 1-1 run so a new player never dies to the opening mobs
+    const earlyTutorialShield = this.bridge.isFirstStage1Run && this.riftClosurePct < 34;
     this.hp = earlyTutorialShield ? Math.max(Math.round(this.maxHp * 0.35), this.hp - dmg) : Math.max(0, this.hp - dmg);
     this.playerInvulnMs = 460;
 

@@ -14,6 +14,7 @@ import {
   persistSaveData,
   resetSaveData,
 } from './systems/saveSystem';
+import { IntroBattle } from './components/IntroBattle';
 import { audioFx } from './systems/audioFx';
 import { ENABLE_DEV_CHEAT_PANEL } from './dev/devConfig';
 import { DevCheatPanel } from './dev/DevCheatPanel';
@@ -25,12 +26,15 @@ import type {
   StorySequence,
 } from './types/game';
 
-type ScreenMode = 'story' | 'hub' | 'battle';
+type ScreenMode = 'intro' | 'story' | 'hub' | 'battle';
+
+/** The playable cold open replaces the prologue's first "future vision" panel on a new game. */
+const prologueAfterIntro: StorySequence = { ...prologueStory, panels: prologueStory.panels.slice(1) };
 
 export default function App() {
   const [save, setSave] = useState<PlayerSaveData>(() => loadSaveData());
   const [screen, setScreen] = useState<ScreenMode>(() =>
-    loadSaveData().prologueCompleted ? 'hub' : 'story'
+    loadSaveData().prologueCompleted ? 'hub' : 'intro'
   );
   const [activeStory, setActiveStory] = useState<StorySequence>(prologueStory);
   const [storyReplayMode, setStoryReplayMode] = useState(false);
@@ -250,11 +254,21 @@ export default function App() {
     setPendingStageAfterStory(null);
     setActiveStory(prologueStory);
     setStoryReplayMode(false);
-    setScreen('story');
+    setScreen('intro');
   };
 
   return (
     <div className="min-h-dvh bg-[#0B0D12]">
+      {screen === 'intro' && (
+        <IntroBattle
+          onDone={() => {
+            setActiveStory(prologueAfterIntro);
+            setStoryReplayMode(false);
+            setScreen('story');
+          }}
+        />
+      )}
+
       {screen === 'story' && (
         <ComicStoryPlayer
           key={`${activeStory.id}_${storyReplayMode ? 'replay' : 'intro'}`}
