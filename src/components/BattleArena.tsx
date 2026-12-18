@@ -58,6 +58,9 @@ interface BattleArenaProps {
     damageBreakdown?: DamageBreakdownEntry[];
   }) => RunSummary;
   onExitToHub: (postVictoryStoryId?: string) => void;
+  /** Set only when the next stage exists; shown after a victory. */
+  onNextStage?: () => void;
+  nextStageCode?: string;
 }
 
 function formatClock(sec: number): string {
@@ -87,6 +90,8 @@ export function BattleArena({
   playerName = 'Kael',
   onCompleteRun,
   onExitToHub,
+  onNextStage,
+  nextStageCode,
 }: BattleArenaProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const gameRef = useRef<Phaser.Game | null>(null);
@@ -1460,6 +1465,18 @@ export function BattleArena({
                 </div>
               )}
 
+              {summary.victory && !summary.postVictoryStoryId && onNextStage && nextStageCode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioFx.uiClick();
+                    onNextStage();
+                  }}
+                  className="cut-btn-gold w-full min-h-[48px] px-3 py-2.5 font-tactical font-extrabold uppercase tracking-[0.16em] text-xs cursor-pointer"
+                >
+                  Next · Stage {nextStageCode}
+                </button>
+              )}
               <div className="grid grid-cols-2 gap-2.5 pt-1">
                 <button
                   type="button"

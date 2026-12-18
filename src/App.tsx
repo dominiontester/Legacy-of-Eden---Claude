@@ -145,6 +145,12 @@ export default function App() {
     }
   };
 
+  /** The following stage of the chapter, if it exists and is playable. */
+  const getNextStage = (stage: StageDefinition): StageDefinition | undefined => {
+    const next = chapter1Data.stages.find((s) => s.stageNumber === stage.stageNumber + 1);
+    return next?.playable ? next : undefined;
+  };
+
   const handleStartStage = (stage: StageDefinition) => {
     if (!stage.playable) return;
     setDevQuickAwakeRun(false);
@@ -300,6 +306,12 @@ export default function App() {
 
       {screen === 'battle' && activeStage && (
         <BattleArena
+          key={activeStage.id}
+          nextStageCode={getNextStage(activeStage)?.code}
+          onNextStage={() => {
+            const next = getNextStage(activeStage);
+            if (next) handleStartStage(next);
+          }}
           stage={activeStage}
           heroStats={heroStats}
           activeAssistId={save.activeAssistId ?? 'isabella_brooks'}
